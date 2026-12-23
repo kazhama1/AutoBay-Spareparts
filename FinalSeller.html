@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoBay Motors | Seller Central & Inventory Control</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Barlow Condensed, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            tactical: {
+              slate: '#0F172A',
+              slateLight: '#1E293B',
+              blue: '#2563EB',
+              blueDark: '#1D4ED8',
+              orange: '#EA580C',
+              orangeDark: '#C2410C',
+              surface: '#F8FAFC'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="bg-tactical-surface text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ===================================================================== -->
+  <!-- 1. SELLER AUTHENTICATION GATE (SHOWN WHEN LOGGED OUT)                 -->
+  <!-- ===================================================================== -->
+  <div id="seller-auth-gate" class="min-h-screen flex flex-col justify-between bg-slate-950 text-white hidden">
+    <!-- Top Brand Strip -->
+    <div class="border-b border-slate-800 bg-tactical-slate px-4 sm:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-tactical-orange text-white p-2 rounded-xl shadow-md">
+          <i data-lucide="wrench" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-2xl font-extrabold tracking-wide uppercase">
+              <span class="text-white">Auto</span><span class="text-tactical-blue">Bay</span>
+              <span class="text-tactical-orange">Seller Central</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Merchant Inventory, Stock Ledger & OEM Listing Console</p>
+        </div>
+      </div>
+      <a href="index.html" class="text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 px-3.5 py-2 rounded-xl border border-slate-700 transition-colors">
+        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-tactical-orange"></i>
+        <span>Buyer Marketplace</span>
+      </a>
+    </div>
+
+    <!-- Center Auth Card -->
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-8">
+      <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 bg-tactical-slate border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+        <!-- Left Tactical Info Column -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800">
+          <div class="space-y-4">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-tactical-orange/20 text-orange-300 border border-tactical-orange/40 px-2.5 py-1 rounded-lg">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              Verified Merchant Portal
+            </span>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
+              Precision Parts Inventory Control
+            </h1>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Manage SKU stock counts, adjust Buy It Now & Live Auction pricing, map OEM fitment compatibility, and audit warehouse movements in real time.
+            </p>
+          </div>
+
+          <div class="space-y-3 pt-6 border-t border-slate-800/80 text-xs text-slate-300">
+            <div class="flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+              </div>
+              <span>Instant inline `-` / `+` stock counter & low-stock alerts</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0">
+                <i data-lucide="car-front" class="w-4 h-4"></i>
+              </div>
+              <span>Multi-vehicle Guaranteed Fitment tag publisher</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="activity" class="w-4 h-4"></i>
+              </div>
+              <span>Live stock movement & order deduction ledger</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Login / Register Form Column -->
+        <div class="lg:col-span-7 p-6 sm:p-8 bg-white text-slate-900">
+          <!-- Mode Tabs -->
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 mb-6">
+            <button type="button" id="gate-tab-signin" onclick="switchGateTab('signin')"
+              class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-xs transition-all cursor-pointer">
+              Seller Sign In
+            </button>
+            <button type="button" id="gate-tab-register" onclick="switchGateTab('register')"
+              class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+              Open Seller Storefront
+            </button>
+          </div>
+
+          <div id="gate-error-box" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl text-xs font-semibold flex items-center gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0"></i>
+            <span id="gate-error-text"></span>
+          </div>
+
+          <!-- Seller Sign In Form -->
+          <form id="gate-signin-form" onsubmit="handleSellerLogin(event)" class="space-y-4">
+            <div>
+              <label for="login-username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Seller Username</label>
+              <div class="relative">
+                <i data-lucide="at-sign" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="login-username" type="text" required placeholder="e.g., apex_motors or brembo_direct"
+                  class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+              </div>
+            </div>
+
+            <div>
+              <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+              <div class="relative">
+                <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="login-password" type="password" required placeholder="Enter seller password"
+                  class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+                <button type="button" onclick="togglePasswordField('login-password', this)"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-tactical-blue hover:bg-tactical-blueDark text-white font-bold py-3 px-5 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Enter Seller Console</span>
+            </button>
+
+            <!-- Quick Demo Accounts -->
+            <div class="pt-4 border-t border-slate-100">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5 text-center">Instant Merchant Demo Logins (1-Click Launch)</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="quickLoginDemo('apex_motors')"
+                  class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-tactical-orange"></span>
+                    <span>ApexAutoSupply_USA</span>
+                  </span>
+                  <span class="font-mono text-[10px] text-slate-400">apex_motors</span>
+                </button>
+                <button type="button" onclick="quickLoginDemo('brembo_direct')"
+                  class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-950 text-xs font-semibold transition-colors cursor-pointer">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-tactical-blue"></span>
+                    <span>BremboPerformance_Pro</span>
+                  </span>
+                  <span class="font-mono text-[10px] text-blue-700">brembo_direct</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Create New Seller Storefront Form -->
+          <form id="gate-register-form" onsubmit="handleSellerRegister(event)" class="hidden space-y-3.5">
+            <div>
+              <label for="reg-store-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Storefront Display Name *</label>
+              <input id="reg-store-name" type="text" required placeholder="e.g., DetroitDrivetrain_Supply"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-tactical-orange" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="reg-owner-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Merchant Full Name *</label>
+                <input id="reg-owner-name" type="text" required placeholder="e.g., Elena Rostova"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-tactical-blue" />
+              </div>
+              <div>
+                <label for="reg-username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Username *</label>
+                <input id="reg-username" type="text" required minlength="3" placeholder="e.g., detroit_parts"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-tactical-blue" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="reg-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Password *</label>
+                <input id="reg-password" type="password" required minlength="4" placeholder="Min. 4 chars"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-tactical-blue" />
+              </div>
+              <div>
+                <label for="reg-confirm" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Confirm Password *</label>
+                <input id="reg-confirm" type="password" required minlength="4" placeholder="Repeat password"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-tactical-blue" />
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-tactical-orange hover:bg-tactical-orangeDark text-white font-bold py-3 px-5 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer mt-2">
+              <i data-lucide="store" class="w-4 h-4"></i>
+              <span>Create Storefront & Launch Portal</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center text-xs text-slate-500 py-4 border-t border-slate-900">
+      AutoBay Motors Merchant Infrastructure • Shared LocalStorage Sync (`autobay_parts`, `autobay_users`, `autobay_current_user`)
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN DEDICATED SELLER PORTAL WORKSPACE (SHOWN WHEN LOGGED IN)      -->
+  <!-- ===================================================================== -->
+  <div id="seller-workspace" class="min-h-screen flex flex-col hidden">
+
+    <!-- Top Dark Tactical Header -->
+    <header class="sticky top-0 z-30 bg-tactical-slate text-white border-b border-slate-800 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <!-- Brand Identity -->
+          <div class="flex items-center gap-3">
+            <div class="bg-tactical-orange text-white p-2 rounded-xl shadow-sm">
+              <i data-lucide="wrench" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="font-display text-2xl font-extrabold tracking-wide uppercase leading-none">
+                  Auto<span class="text-tactical-blue">Bay</span> <span class="text-tactical-orange">Seller Central</span>
+                </span>
+                <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  LIVE SYNC
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Storefront: <strong id="header-store-name" class="text-white font-semibold"></strong>
+                <span class="mx-1.5 text-slate-600">|</span>
+                <span id="header-seller-handle" class="font-mono text-slate-300"></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Header Actions -->
+          <div class="flex items-center gap-2.5">
+            <button onclick="openPartEditorModal(null)"
+              class="bg-tactical-orange hover:bg-tactical-orangeDark text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition-colors flex items-center gap-2 cursor-pointer">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Publish New Part</span>
+            </button>
+
+            <button onclick="openSupportDrawer()"
+              class="relative flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors cursor-pointer">
+              <i data-lucide="headset" class="w-3.5 h-3.5 text-tactical-blue"></i>
+              <span>Contact Support</span>
+              <span id="support-unread-badge" class="hidden ml-0.5 bg-tactical-orange text-white font-mono text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">1</span>
+            </button>
+
+            <!-- Switch Seller Account / Sign Out -->
+            <div class="relative">
+              <button onclick="toggleAccountMenu()"
+                class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                <span id="header-avatar" class="w-6 h-6 rounded-lg bg-tactical-blue text-white font-extrabold flex items-center justify-center text-[11px]">AA</span>
+                <span class="hidden sm:inline">Account</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+              </button>
+
+              <div id="account-dropdown" class="hidden absolute right-0 mt-2 w-64 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 py-2 z-50">
+                <div class="px-4 py-2.5 border-b border-slate-100">
+                  <div id="dropdown-fullname" class="text-xs font-extrabold text-slate-900"></div>
+                  <div id="dropdown-store" class="text-[11px] font-mono text-tactical-orange font-semibold mt-0.5"></div>
+                </div>
+                <div class="py-1 text-xs font-semibold">
+                  <button onclick="openSellerProfileDrawer()" class="w-full px-4 py-2.5 text-left hover:bg-blue-50 text-tactical-blue font-bold flex items-center gap-2 border-b border-slate-100 cursor-pointer">
+                    <i data-lucide="building-2" class="w-4 h-4"></i>
+                    <span>Business & Payout Settings</span>
+                  </button>
+                  <button onclick="switchSellerAccount('apex_motors')" class="w-full px-4 py-2 text-left hover:bg-slate-50 flex items-center justify-between cursor-pointer">
+                    <span>Switch to ApexAutoSupply</span>
+                    <span class="font-mono text-[10px] text-slate-400">Demo 1</span>
+                  </button>
+                  <button onclick="switchSellerAccount('brembo_direct')" class="w-full px-4 py-2 text-left hover:bg-slate-50 flex items-center justify-between cursor-pointer">
+                    <span>Switch to BremboPerformance</span>
+                    <span class="font-mono text-[10px] text-slate-400">Demo 2</span>
+                  </button>
+                </div>
+                <div class="border-t border-slate-100 pt-1">
+                  <button onclick="handleSellerSignOut()" class="w-full px-4 py-2.5 text-left text-xs font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>Sign Out to Auth Gate</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+      <!-- Executive Seller KPI Dashboard Strip -->
+      <section aria-label="Executive Seller KPIs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        <!-- KPI 1: Active Listings -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex items-start justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Active Listings</span>
+            <div id="kpi-listings" class="font-display text-3xl font-extrabold text-slate-900 mt-1">0</div>
+            <span class="text-[11px] text-slate-500 mt-0.5 block">Published OEM SKUs</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-blue-50 text-tactical-blue">
+            <i data-lucide="package" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <!-- KPI 2: Customer Reviews -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex items-start justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Customer Reviews</span>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="kpi-review-score" class="font-display text-3xl font-extrabold text-amber-500">4.9</span>
+              <span class="font-mono text-xs font-bold text-slate-400">/ 5.0</span>
+            </div>
+            <span id="kpi-review-count" class="text-[11px] text-slate-500 mt-0.5 block">0 customer reviews</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-amber-50 text-amber-500">
+            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+          </div>
+        </div>
+
+        <!-- KPI 3: Low / Out of Stock Alerts -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex items-start justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Stock Alerts (≤ 5)</span>
+            <div id="kpi-alerts" class="font-display text-3xl font-extrabold text-tactical-orange mt-1">0</div>
+            <span id="kpi-alerts-sub" class="text-[11px] text-slate-500 mt-0.5 block">Requires restock</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-orange-50 text-tactical-orange">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <!-- KPI 4: Active Auctions & Bids -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex items-start justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Live Auctions</span>
+            <div id="kpi-auctions" class="font-display text-3xl font-extrabold text-rose-600 mt-1">0</div>
+            <span id="kpi-bids-sub" class="text-[11px] text-slate-500 mt-0.5 block">0 total bids placed</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-rose-50 text-rose-600">
+            <i data-lucide="gavel" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <!-- KPI 5: Total Inventory Valuation -->
+        <div class="bg-tactical-slate text-white rounded-2xl border border-slate-800 p-4 shadow-xs flex items-start justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Inventory Value</span>
+            <div id="kpi-valuation" class="font-display text-3xl font-extrabold text-emerald-400 mt-1">$0.00</div>
+            <span class="text-[11px] text-slate-400 mt-0.5 block">Gross retail valuation</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/10 text-emerald-400">
+            <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <!-- KPI 6: Total Sales (Delivered Orders Only) -->
+        <div class="bg-emerald-950 text-white rounded-2xl border border-emerald-800 p-4 shadow-xs flex items-start justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Total Sales</span>
+            <div id="kpi-total-sales" class="font-display text-3xl font-extrabold text-emerald-400 mt-1">$0.00</div>
+            <span id="kpi-total-sales-sub" class="text-[11px] text-emerald-200/80 mt-0.5 block">0 delivered orders</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400">
+            <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workspace View Switcher Tabs + Quick Simulation Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <div class="inline-flex flex-wrap bg-slate-200/75 p-1 rounded-xl border border-slate-200 gap-1">
+          <button id="view-tab-inventory" onclick="switchWorkspaceTab('inventory')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-xs flex items-center gap-2 transition-all cursor-pointer">
+            <i data-lucide="clipboard-list" class="w-4 h-4 text-tactical-blue"></i>
+            <span>Inventory Manager</span>
+          </button>
+          <button id="view-tab-ledger" onclick="switchWorkspaceTab('ledger')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center gap-2 transition-all cursor-pointer">
+            <i data-lucide="history" class="w-4 h-4 text-tactical-orange"></i>
+            <span>Stock & Sales Ledger</span>
+            <span id="ledger-count-badge" class="text-[11px] font-mono bg-slate-300/80 text-slate-800 px-1.5 py-0.2 rounded-md">0</span>
+          </button>
+          <button id="view-tab-orders" onclick="switchWorkspaceTab('orders')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center gap-2 transition-all cursor-pointer">
+            <i data-lucide="truck" class="w-4 h-4 text-emerald-600"></i>
+            <span>Buyer Orders & Fulfillment</span>
+            <span id="orders-count-badge" class="text-[11px] font-mono bg-slate-300/80 text-slate-800 px-1.5 py-0.2 rounded-md">0</span>
+          </button>
+          <button id="view-tab-reviews" onclick="switchWorkspaceTab('reviews')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center gap-2 transition-all cursor-pointer">
+            <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
+            <span>Customer Reviews</span>
+            <span id="reviews-count-badge" class="text-[11px] font-mono bg-amber-100 text-amber-900 px-1.5 py-0.2 rounded-md">0</span>
+          </button>
+        </div>
+
+        <!-- Quick Warehouse & Order Simulators -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openRestockModal()"
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+            <i data-lucide="package-plus" class="w-4 h-4 text-emerald-600"></i>
+            <span>Log Warehouse Restock</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB A: INVENTORY & STOCK CONTROL TABLE                              -->
+      <!-- =================================================================== -->
+      <section id="panel-inventory" class="space-y-4">
+        <!-- Search & Filter Toolbar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <!-- Search Input -->
+            <div class="md:col-span-5 relative flex items-center">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5"></i>
+              <input id="inv-search" type="text" oninput="renderInventoryTable()"
+                placeholder="Search by Part Title, OEM # (e.g., 45022-T2G), or fitment..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:border-tactical-blue" />
+            </div>
+
+            <!-- Category Filter -->
+            <div class="md:col-span-3">
+              <select id="inv-category" onchange="renderInventoryTable()"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-tactical-blue cursor-pointer">
+                <option value="All">All Categories</option>
+                <option value="Brakes & Rotors">Brakes & Rotors</option>
+                <option value="Engine & Drivetrain">Engine & Drivetrain</option>
+                <option value="Suspension & Steering">Suspension & Steering</option>
+                <option value="Electrical & Lighting">Electrical & Lighting</option>
+                <option value="Exhaust & Intake">Exhaust & Intake</option>
+                <option value="Body & Exterior">Body & Exterior</option>
+              </select>
+            </div>
+
+            <!-- Format Filter -->
+            <div class="md:col-span-2">
+              <select id="inv-format" onchange="renderInventoryTable()"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-tactical-blue cursor-pointer">
+                <option value="All">Format: All</option>
+                <option value="Buy It Now">Buy Now</option>
+                <option value="Auction">Auction</option>
+              </select>
+            </div>
+
+            <!-- Stock Status Filter -->
+            <div class="md:col-span-2">
+              <select id="inv-stock-status" onchange="renderInventoryTable()"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-tactical-blue cursor-pointer">
+                <option value="All">Stock: All</option>
+                <option value="in-stock">In Stock (> 5)</option>
+                <option value="low-stock">Low Stock (1–5)</option>
+                <option value="out-of-stock">Out of Stock (0)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Responsive Inventory Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-slate-300 text-[11px] font-bold uppercase tracking-wider border-b border-slate-800">
+                  <th class="py-3.5 px-4">Part / OEM #</th>
+                  <th class="py-3.5 px-3">Category & Fitment</th>
+                  <th class="py-3.5 px-3">Format & Price</th>
+                  <th class="py-3.5 px-3">Status</th>
+                  <th class="py-3.5 px-3 text-center">Inline Stock Control</th>
+                  <th class="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table-body" class="divide-y divide-slate-100 text-sm">
+                <!-- Rows rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty Inventory State -->
+          <div id="inventory-empty-state" class="hidden p-12 text-center">
+            <div class="w-14 h-14 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="package-search" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">No matching parts in your storefront</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto mt-1">
+              Adjust your search/filter criteria or publish a new spare part listing to your catalog.
+            </p>
+            <button onclick="openPartEditorModal(null)"
+              class="mt-4 inline-flex items-center gap-2 bg-tactical-orange hover:bg-tactical-orangeDark text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Publish New Part</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB B: STOCK MOVEMENT & ORDER / BID ACTIVITY LEDGER                 -->
+      <!-- =================================================================== -->
+      <section id="panel-ledger" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="font-display text-xl font-extrabold uppercase tracking-wide text-slate-900">
+                Stock Movement & Sales Audit Ledger
+              </h2>
+              <p class="text-xs text-slate-500">
+                Real-time chronological log of inline stock edits, warehouse restocks, buyer orders, and auction bids.
+              </p>
+            </div>
+            <button onclick="clearLedgerHistory()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition-colors cursor-pointer">
+              Clear Log History
+            </button>
+          </div>
+
+          <div id="ledger-feed-container" class="divide-y divide-slate-100 mt-2">
+            <!-- Ledger entries rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB C: BUYER ORDERS & FULFILLMENT STATUS MANAGER                  -->
+      <!-- =================================================================== -->
+      <section id="panel-orders" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="font-display text-xl font-extrabold uppercase tracking-wide text-slate-900">
+                Buyer Orders & Stage Fulfillment
+              </h2>
+              <p class="text-xs text-slate-500">
+                Advance or select each order's stage so buyers can track live progress in My Orders & Bids.
+              </p>
+            </div>
+          </div>
+
+          <div id="seller-orders-container" class="space-y-3">
+            <!-- Buyer orders rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB D: CUSTOMER REVIEWS FEED                                        -->
+      <!-- =================================================================== -->
+      <section id="panel-reviews" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="font-display text-xl font-extrabold uppercase tracking-wide text-slate-900">
+                Customer Reviews & Ratings
+              </h2>
+              <p class="text-xs text-slate-500">
+                Feedback submitted by buyers after their orders are marked as Order Delivered.
+              </p>
+            </div>
+            <div id="reviews-summary-pill" class="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl text-xs font-extrabold text-amber-950">
+              <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-400"></i>
+              <span>Overall: <span id="reviews-tab-score">4.9</span> / 5.0 (<span id="reviews-tab-total">0</span> reviews)</span>
+            </div>
+          </div>
+
+          <div id="seller-reviews-container" class="space-y-3">
+            <!-- Customer reviews rendered here -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. PUBLISH / EDIT SPARE PART MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="part-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <!-- Modal Header -->
+      <div class="sticky top-0 z-10 bg-tactical-slate text-white px-6 py-4 flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="bg-tactical-orange text-white p-2 rounded-xl">
+            <i data-lucide="sliders" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 id="editor-modal-title" class="font-display text-xl font-extrabold uppercase tracking-wide">Publish New Spare Part</h2>
+            <p class="text-xs text-slate-400">Configure OEM specifications, pricing, stock count & Guaranteed Fit vehicles</p>
+          </div>
+        </div>
+        <button onclick="closePartEditorModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Form Body -->
+      <form id="part-editor-form" onsubmit="handleSavePart(event)" class="p-6 space-y-5">
+        <input type="hidden" id="edit-part-id" value="" />
+
+        <!-- Row 1: Title & OEM Number -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Part Title *</label>
+            <input id="edit-title" type="text" required placeholder="e.g., Brembo GT Drilled Front Brake Rotor Pair"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-tactical-blue" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">OEM Part Number *</label>
+            <input id="edit-oem" type="text" required placeholder="e.g., 45022-T2G-A01"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold uppercase focus:outline-none focus:border-tactical-blue" />
+          </div>
+        </div>
+
+        <!-- Row 2: Category, Condition, Format -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Category *</label>
+            <select id="edit-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:border-tactical-blue">
+              <option value="Brakes & Rotors">Brakes & Rotors</option>
+              <option value="Engine & Drivetrain">Engine & Drivetrain</option>
+              <option value="Suspension & Steering">Suspension & Steering</option>
+              <option value="Electrical & Lighting">Electrical & Lighting</option>
+              <option value="Exhaust & Intake">Exhaust & Intake</option>
+              <option value="Body & Exterior">Body & Exterior</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Condition *</label>
+            <select id="edit-condition" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:border-tactical-blue">
+              <option value="New">New</option>
+              <option value="Remanufactured">Remanufactured</option>
+              <option value="Used">Used</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Buying Format *</label>
+            <select id="edit-format" onchange="toggleAuctionFields()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:border-tactical-blue">
+              <option value="Buy It Now">Buy It Now</option>
+              <option value="Auction">Auction</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 3: Price, Stock Qty, Shipping -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label id="edit-price-label" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Buy It Now Price ($) *</label>
+            <input id="edit-price" type="number" step="0.01" min="0.50" required placeholder="149.99"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold focus:outline-none focus:border-tactical-blue" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Stock Quantity (Units) *</label>
+            <input id="edit-stock" type="number" min="0" max="9999" required value="10"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold focus:outline-none focus:border-tactical-blue" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Shipping Fee ($0 = Free)</label>
+            <input id="edit-shipping" type="number" step="0.01" min="0" value="0"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-semibold focus:outline-none focus:border-tactical-blue" />
+          </div>
+        </div>
+
+        <!-- Row 3b: Auction Time Duration (Shown when Format = Auction) -->
+        <div id="auction-duration-row" class="hidden bg-rose-50/70 border border-rose-200 rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="edit-auction-duration" class="text-xs font-bold uppercase tracking-wider text-rose-900 flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-4 h-4 text-rose-600"></i>
+              Auction Time Duration *
+            </label>
+            <span class="text-[11px] font-medium text-rose-700">Displayed on live auction countdowns in the buyer marketplace</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <select id="edit-auction-duration" onchange="handleAuctionDurationPresetChange(this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-rose-500 cursor-pointer">
+                <option value="1h 00m">1 Hour (1h 00m)</option>
+                <option value="3h 00m">3 Hours (3h 00m)</option>
+                <option value="6h 00m">6 Hours (6h 00m)</option>
+                <option value="12h 00m">12 Hours (12h 00m)</option>
+                <option value="23h 59m" selected>24 Hours (23h 59m)</option>
+                <option value="3d 00h">3 Days (3d 00h)</option>
+                <option value="7d 00h">7 Days (7d 00h)</option>
+                <option value="custom">Custom Duration...</option>
+              </select>
+            </div>
+            <div id="custom-auction-duration-wrap" class="hidden">
+              <input id="edit-auction-custom-duration" type="text" placeholder="e.g., 4h 30m or 2d 12h"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white text-xs sm:text-sm font-mono font-semibold text-slate-900 focus:outline-none focus:border-rose-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Image Preset / URL & Technical Specs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Product Image URL or Preset</label>
+            <div class="flex gap-2">
+              <input id="edit-image" type="text" placeholder="https://placehold.co/400x300/0F172A/FFFFFF?text=OEM+Part"
+                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-tactical-blue" />
+              <select onchange="if(this.value) document.getElementById('edit-image').value = this.value"
+                class="px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
+                <option value="">Presets...</option>
+                <option value="https://placehold.co/400x300/0F172A/38BDF8?text=Brake+Rotor+Kit">Brake Kit</option>
+                <option value="https://placehold.co/400x300/1E293B/FB923C?text=Turbo+Engine+Part">Engine Part</option>
+                <option value="https://placehold.co/400x300/0F172A/34D399?text=Coilover+Suspension">Suspension</option>
+                <option value="https://placehold.co/400x300/1E3A8A/FACC15?text=LED+Headlamp+OEM">Electrical</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Technical Specs Summary</label>
+            <input id="edit-specs" type="text" placeholder="e.g., 312mm Vented Ceramic, 3-Yr Warranty"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:border-tactical-blue" />
+          </div>
+        </div>
+
+        <!-- Row 4b: Store Pickup Address (For Store Pickup Orders) -->
+        <div class="bg-blue-50/60 border border-blue-200/80 rounded-2xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="edit-pickup-address" class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-tactical-blue"></i>
+              Seller / Store Pickup Address
+            </label>
+            <span class="text-[11px] font-medium text-tactical-blue">Shown to buyers choosing "Store pickup"</span>
+          </div>
+          <input id="edit-pickup-address" type="text"
+            placeholder="e.g., Unit 4, Industrial Parts Hub, Plot 18 Cairo Rd, Lusaka"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+        </div>
+
+        <!-- Row 5: Multi-Select Vehicle Fitment Tags -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="car-front" class="w-4 h-4 text-tactical-blue"></i>
+              Guaranteed Vehicle Fitment Tags
+            </label>
+            <span class="text-[11px] text-slate-500">Click tags to toggle compatibility</span>
+          </div>
+
+          <div id="fitment-tags-container" class="flex flex-wrap gap-2">
+            <!-- Preset fitment pills populated via JS -->
+          </div>
+
+          <!-- Custom Fitment Adder -->
+          <div class="flex gap-2 pt-1">
+            <input id="custom-fitment-input" type="text" placeholder="Add custom vehicle (e.g., 2022 Subaru WRX)"
+              class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium focus:outline-none focus:border-tactical-blue" />
+            <button type="button" onclick="addCustomFitmentTag()"
+              class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-colors cursor-pointer">
+              + Add Fitment
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit Footer -->
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closePartEditorModal()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-6 py-2.5 rounded-xl bg-tactical-blue hover:bg-tactical-blueDark text-white text-xs sm:text-sm font-bold shadow-sm transition-colors flex items-center gap-2 cursor-pointer">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span id="editor-submit-btn-text">Publish Listing</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. WAREHOUSE RESTOCK MODAL                                            -->
+  <!-- ===================================================================== -->
+  <div id="restock-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-tactical-slate text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-display text-lg font-extrabold uppercase tracking-wide flex items-center gap-2">
+          <i data-lucide="package-plus" class="w-5 h-5 text-emerald-400"></i>
+          Log Warehouse Restock
+        </h3>
+        <button onclick="closeRestockModal()" class="text-slate-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="handleWarehouseRestock(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Select Part SKU</label>
+          <select id="restock-part-select" required
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:border-tactical-blue">
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Units Received (+ Qty)</label>
+          <input id="restock-qty-input" type="number" min="1" max="1000" value="10" required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold focus:outline-none focus:border-tactical-blue" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Supplier / Manifest Note</label>
+          <input id="restock-note-input" type="text" placeholder="e.g., Freight Pallet #402 Received"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:border-tactical-blue" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeRestockModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Confirm Restock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. SLIDE-OUT BUSINESS PROFILE & PAYOUT SETTINGS DRAWER                -->
+  <!-- ===================================================================== -->
+  <div id="seller-profile-backdrop" onclick="closeSellerProfileDrawer()" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-xs"></div>
+  <aside id="seller-profile-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="bg-tactical-slate text-white px-6 py-4 flex items-center justify-between border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="bg-tactical-orange text-white p-2 rounded-xl">
+          <i data-lucide="building-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="font-display text-xl font-extrabold uppercase tracking-wide">Business & Payout Settings</h2>
+          <p class="text-xs text-slate-400">Edit storefront profile, mobile money & bank settlement details</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeSellerProfileDrawer()" class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Form Body -->
+    <form id="seller-profile-form" onsubmit="handleSaveSellerProfile(event)" class="flex-1 overflow-y-auto p-6 space-y-5">
+      <!-- Business Details Section -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3.5">
+        <h3 class="font-display text-sm font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+          <i data-lucide="store" class="w-4 h-4 text-tactical-blue"></i>
+          Business Information
+        </h3>
+
+        <div>
+          <label for="prof-store-name" class="block text-xs font-bold text-slate-700 mb-1">Business / Storefront Name *</label>
+          <input id="prof-store-name" type="text" required placeholder="e.g., ApexAutoSupply_USA"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="prof-owner-name" class="block text-xs font-bold text-slate-700 mb-1">Contact / Owner Name *</label>
+            <input id="prof-owner-name" type="text" required placeholder="e.g., Marcus Vance"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+          </div>
+          <div>
+            <label for="prof-phone" class="block text-xs font-bold text-slate-700 mb-1">Business Phone</label>
+            <input id="prof-phone" type="tel" placeholder="e.g., +260 97X XXX XXX"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="prof-email" class="block text-xs font-bold text-slate-700 mb-1">Business Email</label>
+            <input id="prof-email" type="email" placeholder="e.g., sales@apexautoparts.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+          </div>
+          <div>
+            <label for="prof-tpin" class="block text-xs font-bold text-slate-700 mb-1">Tax / Registration ID (TPIN)</label>
+            <input id="prof-tpin" type="text" placeholder="e.g., 1004829104"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-mono font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+          </div>
+        </div>
+
+        <div>
+          <label for="prof-pickup-address" class="block text-xs font-bold text-slate-700 mb-1">Warehouse / Store Pickup Address</label>
+          <input id="prof-pickup-address" type="text" placeholder="e.g., Unit 4, Industrial Parts Hub, Plot 18 Cairo Rd, Lusaka"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+        </div>
+      </div>
+
+      <!-- Preferred Payment Method Section -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3.5">
+        <h3 class="font-display text-sm font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+          <i data-lucide="wallet" class="w-4 h-4 text-tactical-orange"></i>
+          Preferred Payout Method
+        </h3>
+
+        <div class="grid grid-cols-2 gap-2">
+          <label class="cursor-pointer">
+            <input type="radio" name="payout-channel" value="Mobile Money" checked onchange="togglePayoutFields()" class="peer sr-only" />
+            <div class="p-3 rounded-xl border border-slate-300 bg-white peer-checked:border-tactical-blue peer-checked:bg-blue-50/70 transition-all text-xs font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="smartphone" class="w-4 h-4 text-tactical-blue"></i>
+              <span>Mobile Money</span>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="payout-channel" value="Bank Transfer" onchange="togglePayoutFields()" class="peer sr-only" />
+            <div class="p-3 rounded-xl border border-slate-300 bg-white peer-checked:border-tactical-blue peer-checked:bg-blue-50/70 transition-all text-xs font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="landmark" class="w-4 h-4 text-emerald-600"></i>
+              <span>Bank Transfer</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Mobile Money Provider Selection (MTN, AIRTEL, ZAMTEL) -->
+        <div id="mobile-money-fields" class="space-y-3 pt-1">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Mobile Money Network</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="momo-network" value="MTN" checked class="peer sr-only" />
+                <div class="py-2.5 px-2 rounded-xl border border-slate-300 bg-white peer-checked:border-amber-500 peer-checked:bg-amber-50 text-center text-xs font-extrabold text-slate-900 transition-all">
+                  MTN
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="momo-network" value="AIRTEL" class="peer sr-only" />
+                <div class="py-2.5 px-2 rounded-xl border border-slate-300 bg-white peer-checked:border-rose-500 peer-checked:bg-rose-50 text-center text-xs font-extrabold text-slate-900 transition-all">
+                  AIRTEL
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="momo-network" value="Zamtel" class="peer sr-only" />
+                <div class="py-2.5 px-2 rounded-xl border border-slate-300 bg-white peer-checked:border-emerald-500 peer-checked:bg-emerald-50 text-center text-xs font-extrabold text-slate-900 transition-all">
+                  Zamtel
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="prof-momo-number" class="block text-xs font-bold text-slate-700 mb-1">Mobile Money Number</label>
+              <input id="prof-momo-number" type="tel" placeholder="e.g., 096X XXX XXX"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-mono font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+            </div>
+            <div>
+              <label for="prof-momo-name" class="block text-xs font-bold text-slate-700 mb-1">Registered Account Name</label>
+              <input id="prof-momo-name" type="text" placeholder="e.g., Apex Auto Supply Ltd"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Bank Details Section -->
+        <div id="bank-details-fields" class="space-y-3 pt-2 border-t border-slate-200">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="landmark" class="w-3.5 h-3.5 text-emerald-600"></i>
+              Bank Account Details (Settlement)
+            </span>
+            <span class="text-[11px] text-slate-400">Optional if using Mobile Money</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="prof-bank-name" class="block text-xs font-bold text-slate-700 mb-1">Bank Name</label>
+              <input id="prof-bank-name" type="text" placeholder="e.g., Zanaco / Stanbic / FNB"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+            </div>
+            <div>
+              <label for="prof-bank-account-name" class="block text-xs font-bold text-slate-700 mb-1">Account Holder Name</label>
+              <input id="prof-bank-account-name" type="text" placeholder="e.g., Apex Auto Supply Ltd"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="prof-bank-account-number" class="block text-xs font-bold text-slate-700 mb-1">Account Number</label>
+              <input id="prof-bank-account-number" type="text" placeholder="e.g., 0145829100234"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-mono font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+            </div>
+            <div>
+              <label for="prof-bank-branch" class="block text-xs font-bold text-slate-700 mb-1">Branch Name / Sort Code</label>
+              <input id="prof-bank-branch" type="text" placeholder="e.g., Cairo Road Branch / 01001"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-mono font-semibold text-slate-900 focus:outline-none focus:border-tactical-blue" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Submit Footer -->
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeSellerProfileDrawer()"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer">
+          Cancel
+        </button>
+        <button type="submit"
+          class="px-5 py-2.5 rounded-xl bg-tactical-blue hover:bg-tactical-blueDark text-white text-xs sm:text-sm font-bold shadow-sm transition-colors flex items-center gap-2 cursor-pointer">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span>Save Business & Payouts</span>
+        </button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SLIDE-OUT MERCHANT CONTACT SUPPORT MESSAGING DRAWER                -->
+  <!-- ===================================================================== -->
+  <div id="support-drawer-backdrop" onclick="closeSupportDrawer()" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-xs"></div>
+  <aside id="support-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="bg-tactical-slate text-white px-6 py-4 flex items-center justify-between border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="bg-tactical-blue text-white p-2 rounded-xl">
+          <i data-lucide="headset" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="font-display text-xl font-extrabold uppercase tracking-wide">Merchant Support Desk</h2>
+            <span class="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              Online
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Direct chat with AutoBay Seller Operations & Payout Support</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="refreshSupportMessages()" title="Sync Support Messages"
+          class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+          <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+        </button>
+        <button type="button" onclick="refreshSupportChat()" title="Clear & Reset Chat"
+          class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        </button>
+        <button type="button" onclick="closeSupportDrawer()" title="Close Support Drawer"
+          class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Ticket Topic Bar -->
+    <div class="bg-slate-100 border-b border-slate-200 px-5 py-2.5 flex items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-600">Topic:</span>
+        <select id="support-topic-select"
+          class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 font-semibold text-slate-800 focus:outline-none focus:border-tactical-blue cursor-pointer">
+          <option value="Payouts & Mobile Money / Bank">Payouts & Mobile Money / Bank</option>
+          <option value="Inventory & OEM Fitment">Inventory & OEM Fitment</option>
+          <option value="Buyer Order Dispute / Cancellation">Buyer Order Dispute / Cancellation</option>
+          <option value="Account Verification">Account Verification</option>
+        </select>
+      </div>
+      <span id="support-ticket-id" class="font-mono text-[11px] font-bold text-slate-500">Ticket #SUP-804</span>
+    </div>
+
+    <!-- Conversation Message Feed -->
+    <div id="support-messages-feed" class="flex-1 overflow-y-auto p-5 space-y-3 bg-slate-50">
+      <!-- Messages rendered dynamically via JS -->
+    </div>
+
+    <!-- Quick Inquiry Chips -->
+    <div class="bg-white border-t border-slate-100 px-5 pt-2.5 pb-1 flex flex-wrap gap-1.5">
+      <button type="button" onclick="fillSupportPrompt('When will my delivered order payout settle to my Mobile Money / Bank account?')"
+        class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-tactical-blue text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 transition-colors cursor-pointer">
+        Payout schedule?
+      </button>
+      <button type="button" onclick="fillSupportPrompt('I need help adding a new vehicle model to Guaranteed Fitment tags.')"
+        class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-tactical-blue text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 transition-colors cursor-pointer">
+        Add vehicle fitment
+      </button>
+      <button type="button" onclick="fillSupportPrompt('Please assist with a buyer order fulfillment issue.')"
+        class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-tactical-blue text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 transition-colors cursor-pointer">
+        Order assistance
+      </button>
+    </div>
+
+    <!-- Message Input Form -->
+    <form onsubmit="handleSendSupportMessage(event)" class="bg-white p-4 border-t border-slate-200 flex items-end gap-2">
+      <textarea id="support-message-input" rows="2" required
+        placeholder="Type your message to AutoBay Merchant Support..."
+        onkeydown="if(event.key === 'Enter' && !event.shiftKey){ event.preventDefault(); this.form.requestSubmit(); }"
+        class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:border-tactical-blue resize-none"></textarea>
+      <button type="submit"
+        class="bg-tactical-blue hover:bg-tactical-blueDark text-white font-bold px-4 py-3 rounded-xl shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer shrink-0">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        <span>Send</span>
+      </button>
+    </form>
+  </aside>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. SHARED STORAGE KEYS & DEFAULT SEED DATA
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      USERS: 'autobay_users',
+      CURRENT_USER: 'autobay_current_user',
+      PARTS: 'autobay_parts',
+      LEDGER: 'autobay_seller_ledger',
+      BUYER_ACTIVITY: 'autobay_buyer_activity',
+      SUPPORT_MESSAGES: 'autobay_support_messages'
+    };
+
+    const ORDER_STAGES = [
+      "Order Placed",
+      "Order Packed",
+      "Order Dispatched",
+      "Order Delivered"
+    ];
+
+    const CANCELLED_STATUS = "Cancelled";
+
+    const PRESET_FITMENTS = [
+      "2020 Honda Civic",
+      "2019 Ford F-150",
+      "2021 Toyota Camry",
+      "2018 BMW 330i",
+      "2022 Chevrolet Silverado 1500"
+    ];
+
+    const DEFAULT_SELLER_USERS = [
+      {
+        id: "USR-SELLER-1",
+        username: "apex_motors",
+        password: "seller123",
+        fullName: "Marcus Vance",
+        role: "seller",
+        storeName: "ApexAutoSupply_USA"
+      },
+      {
+        id: "USR-SELLER-2",
+        username: "brembo_direct",
+        password: "seller123",
+        fullName: "Elena Rostova",
+        role: "seller",
+        storeName: "BremboPerformance_Pro"
+      }
+    ];
+
+    const SEED_SELLER_PARTS = [
+      {
+        id: "PART-201",
+        title: "Brembo Ceramic Front Brake Pad & Cross-Drilled Rotor Kit",
+        oemNumber: "45022-T2G-A01",
+        category: "Brakes & Rotors",
+        condition: "New",
+        format: "Buy It Now",
+        price: 189.99,
+        shipping: 0,
+        stock: 14,
+        seller: "ApexAutoSupply_USA",
+        specs: "312mm Vented & Cross-Drilled, Low-Dust Copper-Free Ceramic",
+        image: "https://placehold.co/400x300/0F172A/38BDF8?text=Brembo+Brake+Kit",
+        fitments: ["2020 Honda Civic", "2021 Toyota Camry"]
+      },
+      {
+        id: "PART-202",
+        title: "Aisin OEM Timing Belt, Water Pump & Hydraulic Tensioner Kit",
+        oemNumber: "TKT-026-AISIN",
+        category: "Engine & Drivetrain",
+        condition: "New",
+        format: "Buy It Now",
+        price: 214.00,
+        shipping: 0,
+        stock: 4,
+        seller: "ApexAutoSupply_USA",
+        specs: "Die-Cast Aluminum Housing, Mitsuboshi HNBR Belt, Koyo Idlers",
+        image: "https://placehold.co/400x300/1E293B/FB923C?text=Aisin+Timing+Kit",
+        fitments: ["2021 Toyota Camry", "2020 Honda Civic"]
+      },
+      {
+        id: "PART-203",
+        title: "Bilstein B8 5100 Monotube Front & Rear Leveling Shock Set",
+        oemNumber: "24-239370-KIT",
+        category: "Suspension & Steering",
+        condition: "New",
+        format: "Auction",
+        price: 275.00,
+        currentBid: 275.00,
+        bidCount: 11,
+        timeLeft: "3h 42m",
+        shipping: 0,
+        stock: 2,
+        seller: "ApexAutoSupply_USA",
+        specs: "46mm Digressive Monotube Gas Pressure, 0-2.5 in. Front Lift",
+        image: "https://placehold.co/400x300/0F172A/34D399?text=Bilstein+5100+Kit",
+        fitments: ["2019 Ford F-150", "2022 Chevrolet Silverado 1500"]
+      },
+      {
+        id: "PART-204",
+        title: "Ford Motorcraft Full LED Projector Headlight Assembly (LH)",
+        oemNumber: "KL3Z-13008-C",
+        category: "Electrical & Lighting",
+        condition: "Used",
+        format: "Buy It Now",
+        price: 245.00,
+        shipping: 15.00,
+        stock: 0,
+        seller: "ApexAutoSupply_USA",
+        specs: "A-Grade Low Mileage OEM Donor, All Mounting Tabs Intact",
+        image: "https://placehold.co/400x300/1E3A8A/FACC15?text=LED+Headlamp+OEM",
+        fitments: ["2019 Ford F-150"]
+      },
+      {
+        id: "PART-205",
+        title: "K&N 63-Series AirCharger High-Flow Cold Air Intake System",
+        oemNumber: "63-2590-HP",
+        category: "Exhaust & Intake",
+        condition: "New",
+        format: "Buy It Now",
+        price: 319.99,
+        shipping: 0,
+        stock: 9,
+        seller: "ApexAutoSupply_USA",
+        specs: "+14.2 HP Dyno Proven, Mandrel-Bent HDPE Tube, 100k Mi Filter",
+        image: "https://placehold.co/400x300/0F172A/F87171?text=K%26N+Cold+Intake",
+        fitments: ["2019 Ford F-150", "2022 Chevrolet Silverado 1500"]
+      },
+      {
+        id: "PART-206",
+        title: "Brembo GT 6-Piston Slotted Big Brake Upgrade Caliper Kit",
+        oemNumber: "1M1.9012A-PRO",
+        category: "Brakes & Rotors",
+        condition: "New",
+        format: "Buy It Now",
+        price: 549.00,
+        shipping: 0,
+        stock: 6,
+        seller: "BremboPerformance_Pro",
+        specs: "355x32mm 2-Piece Floating Slotted Discs, Braided Stainless Lines",
+        image: "https://placehold.co/400x300/0F172A/38BDF8?text=Brembo+6-Piston",
+        fitments: ["2018 BMW 330i", "2020 Honda Civic"]
+      },
+      {
+        id: "PART-207",
+        title: "Bosch TwinPower Turbo Ignition Coil & Iridium Spark Plug Pack",
+        oemNumber: "12-13-8-647-689",
+        category: "Engine & Drivetrain",
+        condition: "Remanufactured",
+        format: "Auction",
+        price: 138.00,
+        currentBid: 138.00,
+        bidCount: 7,
+        timeLeft: "1h 50m",
+        shipping: 0,
+        stock: 3,
+        seller: "BremboPerformance_Pro",
+        specs: "B46 / B48 2.0L Turbo Fitment, Pre-Gapped Laser Iridium",
+        image: "https://placehold.co/400x300/1E293B/FB923C?text=Bosch+Coil+Pack",
+        fitments: ["2018 BMW 330i"]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE & STORAGE HELPERS
+     * =========================================================================
+     */
+    let users = [];
+    let currentSeller = null;
+    let allParts = [];
+    let ledgerEntries = [];
+    let buyerActivity = [];
+    let supportMessages = [];
+    let activeEditorFitments = [];
+
+    function initStorage() {
+      try {
+        const storedUsers = localStorage.getItem(STORAGE_KEYS.USERS);
+        users = storedUsers ? JSON.parse(storedUsers) : JSON.parse(JSON.stringify(DEFAULT_SELLER_USERS));
+        // Ensure both demo sellers exist even if buyer-only users were created earlier
+        DEFAULT_SELLER_USERS.forEach(defSeller => {
+          if (!users.some(u => u.username.toLowerCase() === defSeller.username.toLowerCase())) {
+            users.push(defSeller);
+          }
+        });
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+
+        const storedParts = localStorage.getItem(STORAGE_KEYS.PARTS);
+        if (storedParts) {
+          allParts = JSON.parse(storedParts).map(normalizePartSchema);
+        } else {
+          allParts = JSON.parse(JSON.stringify(SEED_SELLER_PARTS));
+          localStorage.setItem(STORAGE_KEYS.PARTS, JSON.stringify(allParts));
+        }
+
+        const storedLedger = localStorage.getItem(STORAGE_KEYS.LEDGER);
+        ledgerEntries = storedLedger ? JSON.parse(storedLedger) : [
+          {
+            id: "LOG-1001",
+            type: "RESTOCK",
+            seller: "ApexAutoSupply_USA",
+            partTitle: "Brembo Ceramic Front Brake Pad & Cross-Drilled Rotor Kit",
+            oemNumber: "45022-T2G-A01",
+            delta: "+14 units",
+            note: "Initial warehouse stock verified",
+            timestamp: new Date(Date.now() - 3600000 * 5).toLocaleString()
+          },
+          {
+            id: "LOG-1002",
+            type: "BID",
+            seller: "ApexAutoSupply_USA",
+            partTitle: "Bilstein B8 5100 Monotube Front & Rear Leveling Shock Set",
+            oemNumber: "24-239370-KIT",
+            delta: "$275.00",
+            note: "Live auction bid #11 received",
+            timestamp: new Date(Date.now() - 3600000 * 2).toLocaleString()
+          }
+        ];
+        localStorage.setItem(STORAGE_KEYS.LEDGER, JSON.stringify(ledgerEntries));
+
+        const storedActivity = localStorage.getItem(STORAGE_KEYS.BUYER_ACTIVITY);
+        buyerActivity = storedActivity ? JSON.parse(storedActivity) : [];
+
+        const storedSupport = localStorage.getItem(STORAGE_KEYS.SUPPORT_MESSAGES);
+        supportMessages = storedSupport ? JSON.parse(storedSupport) : [];
+
+        const savedSession = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+        if (savedSession) {
+          const parsed = JSON.parse(savedSession);
+          if (parsed && parsed.role === 'seller') {
+            currentSeller = users.find(u => u.username === parsed.username) || parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("LocalStorage fallback active:", err);
+        users = JSON.parse(JSON.stringify(DEFAULT_SELLER_USERS));
+        allParts = JSON.parse(JSON.stringify(SEED_SELLER_PARTS));
+      }
+    }
+
+    function normalizePartSchema(p) {
+      let fitments = Array.isArray(p.fitments) ? p.fitments : [];
+      if (fitments.length === 0 && Array.isArray(p.compatibleVehicles)) {
+        fitments = p.compatibleVehicles.map(v => `${v.year} ${v.make} ${v.model}`);
+      }
+      return {
+        ...p,
+        stock: typeof p.stock === 'number' ? p.stock : 5,
+        price: typeof p.price === 'number' ? p.price : (p.currentBid || 99.99),
+        currentBid: typeof p.currentBid === 'number' ? p.currentBid : (p.price || 99.99),
+        bidCount: typeof p.bidCount === 'number' ? p.bidCount : 0,
+        shipping: typeof p.shipping === 'number' ? p.shipping : 0,
+        image: p.image || `https://placehold.co/400x300/0F172A/38BDF8?text=${encodeURIComponent(p.oemNumber || 'OEM+Part')}`,
+        specs: typeof p.specs === 'string'
+          ? p.specs
+          : (p.specs && typeof p.specs === 'object' ? Object.values(p.specs).join(' • ') : 'OEM Direct Replacement'),
+        pickupAddress: p.pickupAddress || p.storeAddress || '',
+        fitments
+      };
+    }
+
+    function saveParts() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PARTS, JSON.stringify(allParts));
+      } catch (e) {}
+    }
+
+    function saveLedger() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.LEDGER, JSON.stringify(ledgerEntries));
+      } catch (e) {}
+    }
+
+    function recordLedgerEvent(type, part, delta, note) {
+      if (!currentSeller) return;
+      ledgerEntries.unshift({
+        id: "LOG-" + Date.now(),
+        type,
+        seller: currentSeller.storeName,
+        partTitle: part.title,
+        oemNumber: part.oemNumber,
+        delta,
+        note,
+        timestamp: new Date().toLocaleString()
+      });
+      saveLedger();
+      renderLedgerFeed();
+    }
+
+    /**
+     * =========================================================================
+     * 3. AUTHENTICATION GATE & SELLER SESSION CONTROLS
+     * =========================================================================
+     */
+    function renderAuthState() {
+      const gate = document.getElementById('seller-auth-gate');
+      const workspace = document.getElementById('seller-workspace');
+
+      if (!currentSeller) {
+        gate.classList.remove('hidden');
+        workspace.classList.add('hidden');
+      } else {
+        gate.classList.add('hidden');
+        workspace.classList.remove('hidden');
+
+        document.getElementById('header-store-name').textContent = currentSeller.storeName;
+        document.getElementById('header-seller-handle').textContent = `@${currentSeller.username}`;
+        document.getElementById('header-avatar').textContent = (currentSeller.storeName || currentSeller.username).slice(0, 2).toUpperCase();
+        document.getElementById('dropdown-fullname').textContent = currentSeller.fullName;
+        document.getElementById('dropdown-store').textContent = currentSeller.storeName;
+
+        refreshSellerDashboard();
+      }
+      lucide.createIcons();
+    }
+
+    function switchGateTab(tab) {
+      const signinForm = document.getElementById('gate-signin-form');
+      const registerForm = document.getElementById('gate-register-form');
+      const tabSignin = document.getElementById('gate-tab-signin');
+      const tabRegister = document.getElementById('gate-tab-register');
+      hideGateError();
+
+      if (tab === 'signin') {
+        signinForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        tabSignin.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-xs transition-all cursor-pointer";
+        tabRegister.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
+      } else {
+        signinForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        tabRegister.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-xs transition-all cursor-pointer";
+        tabSignin.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
+      }
+    }
+
+    function showGateError(msg) {
+      const box = document.getElementById('gate-error-box');
+      document.getElementById('gate-error-text').textContent = msg;
+      box.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function hideGateError() {
+      document.getElementById('gate-error-box').classList.add('hidden');
+    }
+
+    function togglePasswordField(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      btn.innerHTML = `<i data-lucide="${isPass ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+      lucide.createIcons();
+    }
+
+    function handleSellerLogin(event) {
+      event.preventDefault();
+      hideGateError();
+
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const user = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+      if (!user) {
+        showGateError("Invalid seller credentials. Use one of the 1-Click Merchant Demo buttons or open a new storefront.");
+        return;
+      }
+
+      if (user.role !== 'seller') {
+        user.role = 'seller';
+        user.storeName = user.storeName || `${user.username}_PartsStore`;
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+      }
+
+      currentSeller = user;
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentSeller));
+      renderAuthState();
+      showToast(`Signed in to ${currentSeller.storeName}`, 'success');
+    }
+
+    function quickLoginDemo(username) {
+      const seller = users.find(u => u.username === username);
+      if (!seller) return;
+      currentSeller = seller;
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentSeller));
+      renderAuthState();
+      showToast(`Launched demo console for ${currentSeller.storeName}`, 'success');
+    }
+
+    function handleSellerRegister(event) {
+      event.preventDefault();
+      hideGateError();
+
+      const storeName = document.getElementById('reg-store-name').value.trim();
+      const fullName = document.getElementById('reg-owner-name').value.trim();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
+
+      if (/\s/.test(username)) {
+        showGateError("Username cannot contain spaces.");
+        return;
+      }
+      if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        showGateError(`Username "@${username}" is already registered.`);
+        return;
+      }
+      if (password !== confirm) {
+        showGateError("Passwords do not match.");
+        return;
+      }
+
+      const newSeller = {
+        id: "USR-SELLER-" + Date.now(),
+        username,
+        password,
+        fullName,
+        role: "seller",
+        storeName
+      };
+
+      users.push(newSeller);
+      currentSeller = newSeller;
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentSeller));
+
+      renderAuthState();
+      showToast(`Storefront "${storeName}" created!`, 'success');
+    }
+
+    function switchSellerAccount(username) {
+      document.getElementById('account-dropdown').classList.add('hidden');
+      quickLoginDemo(username);
+    }
+
+    function handleSellerSignOut() {
+      document.getElementById('account-dropdown').classList.add('hidden');
+      currentSeller = null;
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+      renderAuthState();
+      showToast("Signed out of Seller Central", "info");
+    }
+
+    function toggleAccountMenu() {
+      document.getElementById('account-dropdown').classList.toggle('hidden');
+    }
+
+    function openSellerProfileDrawer() {
+      if (!currentSeller) return;
+      document.getElementById('account-dropdown')?.classList.add('hidden');
+
+      document.getElementById('prof-store-name').value = currentSeller.storeName || '';
+      document.getElementById('prof-owner-name').value = currentSeller.fullName || '';
+      document.getElementById('prof-phone').value = currentSeller.businessPhone || '';
+      document.getElementById('prof-email').value = currentSeller.businessEmail || '';
+      document.getElementById('prof-tpin').value = currentSeller.taxId || '';
+      document.getElementById('prof-pickup-address').value = currentSeller.pickupAddress || '';
+
+      const payout = currentSeller.payoutSettings || {};
+      const preferredChannel = payout.channel || 'Mobile Money';
+      document.querySelectorAll('input[name="payout-channel"]').forEach(radio => {
+        radio.checked = radio.value === preferredChannel;
+      });
+
+      const momoNetwork = payout.momoNetwork || 'MTN';
+      document.querySelectorAll('input[name="momo-network"]').forEach(radio => {
+        radio.checked = radio.value === momoNetwork;
+      });
+
+      document.getElementById('prof-momo-number').value = payout.momoNumber || '';
+      document.getElementById('prof-momo-name').value = payout.momoAccountName || '';
+      document.getElementById('prof-bank-name').value = payout.bankName || '';
+      document.getElementById('prof-bank-account-name').value = payout.bankAccountName || '';
+      document.getElementById('prof-bank-account-number').value = payout.bankAccountNumber || '';
+      document.getElementById('prof-bank-branch').value = payout.bankBranch || '';
+
+      togglePayoutFields();
+      document.getElementById('seller-profile-backdrop').classList.remove('hidden');
+      document.getElementById('seller-profile-drawer').classList.remove('translate-x-full');
+      lucide.createIcons();
+    }
+
+    function closeSellerProfileDrawer() {
+      document.getElementById('seller-profile-backdrop').classList.add('hidden');
+      document.getElementById('seller-profile-drawer').classList.add('translate-x-full');
+    }
+
+    function togglePayoutFields() {
+      const selectedChannel = document.querySelector('input[name="payout-channel"]:checked')?.value || 'Mobile Money';
+      const momoBox = document.getElementById('mobile-money-fields');
+      const bankBox = document.getElementById('bank-details-fields');
+      if (!momoBox || !bankBox) return;
+
+      if (selectedChannel === 'Mobile Money') {
+        momoBox.classList.remove('opacity-60');
+        bankBox.classList.add('opacity-75');
+      } else {
+        momoBox.classList.add('opacity-75');
+        bankBox.classList.remove('opacity-75');
+      }
+    }
+
+    function handleSaveSellerProfile(event) {
+      event.preventDefault();
+      if (!currentSeller) return;
+
+      const oldStoreName = currentSeller.storeName;
+      const newStoreName = document.getElementById('prof-store-name').value.trim();
+      const newOwnerName = document.getElementById('prof-owner-name').value.trim();
+      const businessPhone = document.getElementById('prof-phone').value.trim();
+      const businessEmail = document.getElementById('prof-email').value.trim();
+      const taxId = document.getElementById('prof-tpin').value.trim();
+      const pickupAddress = document.getElementById('prof-pickup-address').value.trim();
+
+      if (!newStoreName || !newOwnerName) {
+        showToast('Business Name and Contact Name are required.', 'error');
+        return;
+      }
+
+      const channel = document.querySelector('input[name="payout-channel"]:checked')?.value || 'Mobile Money';
+      const momoNetwork = document.querySelector('input[name="momo-network"]:checked')?.value || 'MTN';
+      const momoNumber = document.getElementById('prof-momo-number').value.trim();
+      const momoAccountName = document.getElementById('prof-momo-name').value.trim();
+      const bankName = document.getElementById('prof-bank-name').value.trim();
+      const bankAccountName = document.getElementById('prof-bank-account-name').value.trim();
+      const bankAccountNumber = document.getElementById('prof-bank-account-number').value.trim();
+      const bankBranch = document.getElementById('prof-bank-branch').value.trim();
+
+      if (channel === 'Mobile Money' && !momoNumber) {
+        showToast(`Please enter your ${momoNetwork} mobile money number.`, 'error');
+        return;
+      }
+      if (channel === 'Bank Transfer' && (!bankName || !bankAccountNumber)) {
+        showToast('Please enter your Bank Name and Account Number.', 'error');
+        return;
+      }
+
+      currentSeller.storeName = newStoreName;
+      currentSeller.fullName = newOwnerName;
+      currentSeller.businessPhone = businessPhone;
+      currentSeller.businessEmail = businessEmail;
+      currentSeller.taxId = taxId;
+      currentSeller.pickupAddress = pickupAddress;
+      currentSeller.payoutSettings = {
+        channel,
+        momoNetwork,
+        momoNumber,
+        momoAccountName,
+        bankName,
+        bankAccountName,
+        bankAccountNumber,
+        bankBranch
+      };
+
+      let partsUpdated = false;
+      allParts.forEach(part => {
+        if (part.seller === oldStoreName) {
+          part.seller = newStoreName;
+          if (pickupAddress) {
+            part.pickupAddress = pickupAddress;
+          }
+          partsUpdated = true;
+        }
+      });
+      if (partsUpdated) {
+        saveParts();
+      }
+
+      if (oldStoreName !== newStoreName) {
+        ledgerEntries.forEach(entry => {
+          if (entry.seller === oldStoreName) {
+            entry.seller = newStoreName;
+          }
+        });
+        saveLedger();
+      }
+
+      const userIdx = users.findIndex(u => u.username === currentSeller.username);
+      if (userIdx !== -1) {
+        users[userIdx] = { ...users[userIdx], ...currentSeller };
+      }
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentSeller));
+
+      renderAuthState();
+      closeSellerProfileDrawer();
+      const payoutSummary = channel === 'Mobile Money'
+        ? `${momoNetwork} Mobile Money (${momoNumber})`
+        : `${bankName} (${bankAccountNumber})`;
+      showToast(`Saved profile & ${payoutSummary}`, 'success');
+    }
+
+    /**
+     * =========================================================================
+     * 3B. MERCHANT SUPPORT LIVE MESSAGING DRAWER
+     * =========================================================================
+     */
+    function ensureSellerWelcomeSupportMessage() {
+      if (!currentSeller) return;
+      const myMsgs = supportMessages.filter(m => m.sellerUsername === currentSeller.username);
+      if (myMsgs.length === 0) {
+        supportMessages.push({
+          id: "MSG-" + Date.now(),
+          sellerUsername: currentSeller.username,
+          sender: "support",
+          senderName: "AutoBay Merchant Support",
+          topic: "Welcome",
+          text: `Hello ${currentSeller.fullName || currentSeller.storeName}! Welcome to AutoBay Seller Central. Message us here anytime regarding inventory listings, order fulfillment, or Mobile Money / Bank payouts.`,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          unread: true
+        });
+        saveSupportMessages();
+      }
+    }
+
+    function saveSupportMessages() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SUPPORT_MESSAGES, JSON.stringify(supportMessages));
+      } catch (e) {}
+    }
+
+    function updateSupportUnreadBadge() {
+      const badge = document.getElementById('support-unread-badge');
+      if (!badge || !currentSeller) return;
+      const unreadCount = supportMessages.filter(
+        m => m.sellerUsername === currentSeller.username && m.sender === 'support' && m.unread
+      ).length;
+      if (unreadCount > 0) {
+        badge.textContent = unreadCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function openSupportDrawer() {
+      if (!currentSeller) return;
+      ensureSellerWelcomeSupportMessage();
+
+      let changed = false;
+      supportMessages.forEach(m => {
+        if (m.sellerUsername === currentSeller.username && m.sender === 'support' && m.unread) {
+          m.unread = false;
+          changed = true;
+        }
+      });
+      if (changed) saveSupportMessages();
+      updateSupportUnreadBadge();
+
+      renderSupportMessages();
+      document.getElementById('support-drawer-backdrop').classList.remove('hidden');
+      document.getElementById('support-drawer').classList.remove('translate-x-full');
+      lucide.createIcons();
+    }
+
+    function closeSupportDrawer() {
+      document.getElementById('support-drawer-backdrop').classList.add('hidden');
+      document.getElementById('support-drawer').classList.add('translate-x-full');
+    }
+
+    function refreshSupportChat() {
+      if (!currentSeller) return;
+      supportMessages = supportMessages.filter(m => m.sellerUsername !== currentSeller.username);
+      supportMessages.push({
+        id: "MSG-" + Date.now(),
+        sellerUsername: currentSeller.username,
+        sender: "support",
+        senderName: "AutoBay Merchant Support",
+        topic: "Welcome",
+        text: `Hello ${currentSeller.fullName || currentSeller.storeName}! Chat cleared. Message us here anytime regarding inventory listings, order fulfillment, or Mobile Money / Bank payouts.`,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        unread: false
+      });
+      saveSupportMessages();
+      updateSupportUnreadBadge();
+      renderSupportMessages();
+      lucide.createIcons();
+      showToast("Support chat cleared and refreshed", "info");
+    }
+
+    function fillSupportPrompt(promptText) {
+      const input = document.getElementById('support-message-input');
+      if (!input) return;
+      input.value = promptText;
+      input.focus();
+    }
+
+    function refreshSupportMessages() {
+      if (!currentSeller) return;
+      try {
+        const storedSupport = localStorage.getItem(STORAGE_KEYS.SUPPORT_MESSAGES);
+        if (storedSupport) {
+          supportMessages = JSON.parse(storedSupport);
+        }
+      } catch (e) {}
+
+      ensureSellerWelcomeSupportMessage();
+      let changed = false;
+      supportMessages.forEach(m => {
+        if (m.sellerUsername === currentSeller.username && m.sender === 'support' && m.unread) {
+          m.unread = false;
+          changed = true;
+        }
+      });
+      if (changed) saveSupportMessages();
+      updateSupportUnreadBadge();
+      renderSupportMessages();
+      lucide.createIcons();
+      showToast("Support messages refreshed", "info");
+    }
+
+    function renderSupportMessages() {
+      const feed = document.getElementById('support-messages-feed');
+      if (!feed || !currentSeller) return;
+
+      const thread = supportMessages.filter(m => m.sellerUsername === currentSeller.username);
+      feed.innerHTML = thread.map(msg => {
+        const isSeller = msg.sender === 'seller';
+        return `
+          <div class="flex flex-col ${isSeller ? 'items-end' : 'items-start'}">
+            <div class="flex items-center gap-1.5 mb-1 px-1">
+              <span class="text-[10px] font-bold ${isSeller ? 'text-slate-600' : 'text-tactical-blue'}">
+                ${isSeller ? `${currentSeller.storeName} (You)` : msg.senderName}
+              </span>
+              ${msg.topic && msg.topic !== 'Welcome' ? `
+                <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-slate-200 text-slate-700">${msg.topic}</span>
+              ` : ''}
+              <span class="text-[10px] text-slate-400">${msg.timestamp}</span>
+            </div>
+            <div class="max-w-[85%] px-4 py-3 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-2xs ${
+              isSeller
+                ? 'bg-tactical-blue text-white rounded-br-sm'
+                : 'bg-white text-slate-800 border border-slate-200 rounded-bl-sm'
+            }">
+              ${msg.text}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function generateMerchantSupportReply(sellerMsg, topic) {
+      const lower = sellerMsg.toLowerCase();
+      const payout = currentSeller?.payoutSettings;
+      const payoutLabel = payout?.channel === 'Bank Transfer'
+        ? `${payout.bankName || 'Bank'} (${payout.bankAccountNumber || 'Account'})`
+        : `${payout?.momoNetwork || 'Mobile Money'} (${payout?.momoNumber || 'Configured number'})`;
+
+      if (lower.includes('payout') || lower.includes('money') || lower.includes('bank') || lower.includes('settle')) {
+        return `Total Sales updates as soon as an order is marked "Order Delivered". Settlements for ${currentSeller?.storeName || 'your storefront'} are routed to ${payoutLabel}.`;
+      }
+      if (lower.includes('fitment') || lower.includes('vehicle') || lower.includes('oem') || lower.includes('sku')) {
+        return `You can toggle preset fitment tags or add custom Year/Make/Model fitments inside "Publish New Part" or when clicking "Edit" on any SKU.`;
+      }
+      if (lower.includes('order') || lower.includes('cancel') || lower.includes('stock')) {
+        return `In "Buyer Orders & Fulfillment", you can advance stages up to "Order Delivered" or click "Cancel Order" ("Item not in stock") to automatically restore inventory units.`;
+      }
+      return `Thanks for reaching out to AutoBay Merchant Support! We've logged your "${topic}" note for ${currentSeller?.storeName || 'your storefront'} and will follow up promptly.`;
+    }
+
+    function handleSendSupportMessage(event) {
+      event.preventDefault();
+      if (!currentSeller) return;
+
+      const input = document.getElementById('support-message-input');
+      const topic = document.getElementById('support-topic-select')?.value || 'General Support';
+      const text = input.value.trim();
+      if (!text) return;
+
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      supportMessages.push({
+        id: "MSG-" + Date.now(),
+        sellerUsername: currentSeller.username,
+        sender: 'seller',
+        senderName: currentSeller.storeName,
+        topic,
+        text,
+        timestamp: nowTime,
+        unread: false
+      });
+      saveSupportMessages();
+      input.value = '';
+      renderSupportMessages();
+
+      const activeUsername = currentSeller.username;
+      setTimeout(() => {
+        const isDrawerOpen = !document.getElementById('support-drawer').classList.contains('translate-x-full');
+        supportMessages.push({
+          id: "MSG-" + (Date.now() + 1),
+          sellerUsername: activeUsername,
+          sender: 'support',
+          senderName: 'Sarah K. • Merchant Support',
+          topic,
+          text: generateMerchantSupportReply(text, topic),
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          unread: !isDrawerOpen
+        });
+        saveSupportMessages();
+        if (currentSeller && currentSeller.username === activeUsername) {
+          renderSupportMessages();
+          updateSupportUnreadBadge();
+          if (!isDrawerOpen) {
+            showToast("New reply from AutoBay Merchant Support", "info");
+          }
+        }
+      }, 750);
+    }
+
+    /**
+     * =========================================================================
+     * 4. EXECUTIVE KPI METRICS, REVIEWS & INVENTORY TABLE RENDERING
+     * =========================================================================
+     */
+    function getSellerParts() {
+      if (!currentSeller) return [];
+      return allParts.filter(p => p.seller === currentSeller.storeName);
+    }
+
+    function refreshSellerDashboard() {
+      updateKpiStrip();
+      renderInventoryTable();
+      renderLedgerFeed();
+      renderBuyerOrdersForSeller();
+      renderSellerCustomerReviews();
+      ensureSellerWelcomeSupportMessage();
+      updateSupportUnreadBadge();
+    }
+
+    function getSellerDeliveredReviews() {
+      if (!currentSeller) return [];
+      try {
+        const latestActivity = localStorage.getItem(STORAGE_KEYS.BUYER_ACTIVITY);
+        const raw = latestActivity ? JSON.parse(latestActivity) : buyerActivity;
+        const seen = new Set();
+        buyerActivity = (Array.isArray(raw) ? raw : []).filter(item => {
+          const key = item.orderNumber || `${item.type}|${item.summary}|${item.timestamp}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+      } catch (e) {}
+
+      return buyerActivity
+        .filter(item => item.type === "ORDER" && item.review)
+        .filter(order => {
+          const items = Array.isArray(order.items) ? order.items : [];
+          if (items.length === 0) return true;
+          return items.some(it => {
+            const match = allParts.find(p => p.id === it.id || p.oemNumber === it.oemNumber);
+            return !match || match.seller === currentSeller.storeName;
+          });
+        })
+        .map(order => ({
+          orderNumber: order.orderNumber || order.id,
+          summary: order.summary,
+          items: Array.isArray(order.items) ? order.items : [],
+          rating: Number(order.review.rating) || 5,
+          comment: order.review.comment || "",
+          reviewer: order.review.reviewer || order.buyerUsername || "Verified Buyer",
+          submittedAt: order.review.submittedAt || order.timestamp || ""
+        }));
+    }
+
+    function renderSellerCustomerReviews() {
+      const container = document.getElementById('seller-reviews-container');
+      const badge = document.getElementById('reviews-count-badge');
+      const tabScoreEl = document.getElementById('reviews-tab-score');
+      const tabTotalEl = document.getElementById('reviews-tab-total');
+      if (!container || !badge || !currentSeller) return;
+
+      const submittedReviews = getSellerDeliveredReviews();
+      badge.textContent = submittedReviews.length;
+
+      const kpiScore = document.getElementById('kpi-review-score')?.textContent || '4.9';
+      const kpiCountText = document.getElementById('kpi-review-count')?.textContent || '0 customer reviews';
+      if (tabScoreEl) tabScoreEl.textContent = kpiScore;
+      if (tabTotalEl) tabTotalEl.textContent = kpiCountText.replace(/\s*customer reviews?/i, '');
+
+      if (submittedReviews.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">
+            No post-delivery buyer reviews submitted yet for <strong>${currentSeller.storeName}</strong>. Once an order is marked <strong>Order Delivered</strong>, buyers can leave a review from My Orders & Bids.
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = submittedReviews.map(rev => {
+        const fullStars = Math.round(Number(rev.rating) || 5);
+        const starsHtml = Array.from({ length: 5 }, (_, idx) =>
+          `<i data-lucide="star" class="w-3.5 h-3.5 ${idx < fullStars ? 'text-amber-500 fill-amber-400' : 'text-slate-300'}"></i>`
+        ).join('');
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="flex items-center gap-0.5">${starsHtml}</div>
+                <span class="font-mono font-extrabold text-sm text-slate-900">${Number(rev.rating).toFixed(1)} / 5.0</span>
+                <span class="text-slate-400">•</span>
+                <span class="font-bold text-slate-800">${rev.reviewer}</span>
+              </div>
+              <span class="text-[11px] text-slate-500">${rev.submittedAt}</span>
+            </div>
+
+            ${rev.comment ? `
+              <p class="text-slate-800 font-medium text-xs sm:text-sm bg-white border border-slate-200/80 rounded-xl p-3">"${rev.comment}"</p>
+            ` : `
+              <p class="text-slate-400 italic">Rated ${Number(rev.rating).toFixed(1)} stars without a written comment.</p>
+            `}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
+              <span>${rev.summary}</span>
+              ${rev.items.length > 0 ? `
+                <span class="font-mono text-[10px] text-slate-600">${rev.items.map(i => `${i.qty}x ${i.oemNumber}`).join(', ')}</span>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function updateKpiStrip() {
+      const myParts = getSellerParts();
+      const activeListings = myParts.length;
+      const lowOrOutCount = myParts.filter(p => (Number(p.stock) || 0) <= 5).length;
+      const outOfStockCount = myParts.filter(p => (Number(p.stock) || 0) === 0).length;
+
+      const defaultReviewMap = {
+        "ApexAutoSupply_USA": { score: 4.9, count: 4120 },
+        "BremboPerformance_Pro": { score: 5.0, count: 1890 }
+      };
+      const fallbackReview = defaultReviewMap[currentSeller?.storeName] || { score: 4.8, count: 124 };
+      const partWithReviews = myParts.find(p => typeof p.sellerReviews === "number" && p.sellerReviews > 0);
+      const totalReviewCount = currentSeller?.reviewCount
+        ?? (partWithReviews ? partWithReviews.sellerReviews : fallbackReview.count);
+      const reviewScoreOutOf5 = currentSeller?.reviewScore
+        ?? (partWithReviews && typeof partWithReviews.sellerRating === "number"
+          ? Math.min(5, Math.max(1, (partWithReviews.sellerRating / 100) * 5))
+          : fallbackReview.score);
+
+      const auctions = myParts.filter(p => p.format === "Auction");
+      const totalBids = auctions.reduce((sum, p) => sum + (Number(p.bidCount) || 0), 0);
+
+      const valuation = myParts.reduce((sum, p) => {
+        const unitPrice = p.format === "Auction" ? (p.currentBid || p.price || 0) : (p.price || 0);
+        const qty = Number(p.stock) || 0;
+        return sum + (unitPrice * qty);
+      }, 0);
+
+      try {
+        const latestActivity = localStorage.getItem(STORAGE_KEYS.BUYER_ACTIVITY);
+        if (latestActivity) {
+          const raw = JSON.parse(latestActivity);
+          const seen = new Set();
+          buyerActivity = raw.filter(item => {
+            const key = item.orderNumber || `${item.type}|${item.summary}|${item.timestamp}`;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
+        }
+      } catch (e) {}
+
+      const deliveredOrders = buyerActivity.filter(item => item.type === "ORDER" && item.status === "Order Delivered");
+      let totalSalesAmount = 0;
+      let sellerDeliveredOrderCount = 0;
+
+      deliveredOrders.forEach(order => {
+        const items = Array.isArray(order.items) ? order.items : [];
+        if (items.length > 0 && currentSeller) {
+          let orderSellerRevenue = 0;
+          let matchedSellerItem = false;
+          items.forEach(it => {
+            const catalogMatch = allParts.find(p => p.id === it.id || p.oemNumber === it.oemNumber);
+            if (!catalogMatch || catalogMatch.seller === currentSeller.storeName) {
+              orderSellerRevenue += (Number(it.price) || 0) * (Number(it.qty) || 1);
+              matchedSellerItem = true;
+            }
+          });
+          if (matchedSellerItem) {
+            totalSalesAmount += orderSellerRevenue;
+            sellerDeliveredOrderCount += 1;
+          }
+        } else {
+          const parsedTotal = parseFloat(String(order.amountStr || "0").replace(/[^0-9.-]+/g, "")) || 0;
+          totalSalesAmount += parsedTotal;
+          sellerDeliveredOrderCount += 1;
+        }
+      });
+
+      document.getElementById('kpi-listings').textContent = activeListings;
+      document.getElementById('kpi-review-score').textContent = Number(reviewScoreOutOf5).toFixed(1);
+      document.getElementById('kpi-review-count').textContent = `${Number(totalReviewCount).toLocaleString()} customer review${totalReviewCount === 1 ? '' : 's'}`;
+      document.getElementById('kpi-alerts').textContent = lowOrOutCount;
+      document.getElementById('kpi-alerts-sub').textContent = outOfStockCount > 0
+        ? `${outOfStockCount} out of stock`
+        : (lowOrOutCount > 0 ? 'Low stock threshold (≤5)' : 'All SKUs healthy');
+
+      document.getElementById('kpi-auctions').textContent = auctions.length;
+      document.getElementById('kpi-bids-sub').textContent = `${totalBids} active bids`;
+      document.getElementById('kpi-valuation').textContent = `$${valuation.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('kpi-total-sales').textContent = `$${totalSalesAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('kpi-total-sales-sub').textContent = `${sellerDeliveredOrderCount} delivered order${sellerDeliveredOrderCount === 1 ? '' : 's'}`;
+    }
+
+    function renderInventoryTable() {
+      const tbody = document.getElementById('inventory-table-body');
+      const emptyState = document.getElementById('inventory-empty-state');
+
+      const searchQ = document.getElementById('inv-search').value.trim().toLowerCase();
+      const catFilter = document.getElementById('inv-category').value;
+      const formatFilter = document.getElementById('inv-format').value;
+      const stockFilter = document.getElementById('inv-stock-status').value;
+
+      let filtered = getSellerParts().filter(p => {
+        if (searchQ) {
+          const blob = `${p.title} ${p.oemNumber} ${p.category} ${(p.fitments || []).join(' ')}`.toLowerCase();
+          if (!blob.includes(searchQ)) return false;
+        }
+        if (catFilter !== "All" && p.category !== catFilter) return false;
+        if (formatFilter !== "All" && p.format !== formatFilter) return false;
+
+        const qty = Number(p.stock) || 0;
+        if (stockFilter === "in-stock" && qty <= 5) return false;
+        if (stockFilter === "low-stock" && (qty === 0 || qty > 5)) return false;
+        if (stockFilter === "out-of-stock" && qty !== 0) return false;
+
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map(part => {
+        const qty = Number(part.stock) || 0;
+        const isAuction = part.format === "Auction";
+        const displayPrice = isAuction ? (part.currentBid || part.price) : part.price;
+
+        let statusBadge = '';
+        if (qty === 0) {
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200">OUT OF STOCK</span>`;
+        } else if (qty <= 5) {
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-orange-100 text-orange-800 border border-orange-200">LOW STOCK</span>`;
+        } else {
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">IN STOCK</span>`;
+        }
+
+        const fitmentPills = (part.fitments || []).slice(0, 2).map(f =>
+          `<span class="inline-block text-[10px] font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200">${f}</span>`
+        ).join(' ');
+        const extraFitCount = (part.fitments || []).length > 2 ? `<span class="text-[10px] font-bold text-tactical-blue">+${part.fitments.length - 2} more</span>` : '';
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition-colors">
+            <td class="py-3.5 px-4 max-w-xs">
+              <div class="flex items-center gap-3">
+                <img src="${part.image}" alt="${part.title}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/120x90/0F172A/FFFFFF?text=OEM';"
+                  class="w-14 h-11 rounded-xl object-cover border border-slate-200 shrink-0 bg-slate-900" />
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-mono text-[11px] font-bold text-tactical-blue bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
+                      ${part.oemNumber}
+                    </span>
+                    <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-white">
+                      ${part.condition}
+                    </span>
+                  </div>
+                  <div class="font-bold text-slate-900 text-xs sm:text-sm truncate mt-1" title="${part.title}">
+                    ${part.title}
+                  </div>
+                </div>
+              </div>
+            </td>
+
+            <td class="py-3.5 px-3">
+              <div class="text-xs font-bold text-slate-800">${part.category}</div>
+              <div class="flex flex-wrap items-center gap-1 mt-1">
+                ${fitmentPills} ${extraFitCount}
+              </div>
+            </td>
+
+            <td class="py-3.5 px-3">
+              ${isAuction ? `
+                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">
+                  <i data-lucide="gavel" class="w-3 h-3"></i> LIVE AUCTION
+                </span>
+                <div class="font-mono font-extrabold text-sm text-slate-900 mt-1">$${Number(displayPrice).toFixed(2)}</div>
+                <div class="text-[11px] text-slate-500">${part.bidCount || 0} bids</div>
+              ` : `
+                <span class="inline-flex items-center text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                  BUY IT NOW
+                </span>
+                <div class="font-mono font-extrabold text-sm text-slate-900 mt-1">$${Number(displayPrice).toFixed(2)}</div>
+                <div class="text-[11px] text-emerald-600 font-semibold">${part.shipping === 0 ? 'Free Ship' : `+$${Number(part.shipping).toFixed(2)} ship`}</div>
+              `}
+            </td>
+
+            <td class="py-3.5 px-3">
+              ${statusBadge}
+            </td>
+
+            <td class="py-3.5 px-3">
+              <div class="flex items-center justify-center">
+                <div class="inline-flex items-center rounded-xl border border-slate-300 bg-slate-50 p-0.5 shadow-2xs">
+                  <button type="button" onclick="adjustStockInline('${part.id}', -1)" title="Decrease stock by 1"
+                    class="w-7 h-7 rounded-lg bg-white hover:bg-rose-50 hover:text-rose-600 text-slate-700 font-extrabold text-sm flex items-center justify-center border border-slate-200 transition-colors cursor-pointer">
+                    −
+                  </button>
+                  <input type="number" min="0" max="9999" value="${qty}"
+                    onchange="setStockDirect('${part.id}', this.value)"
+                    aria-label="Stock quantity for ${part.oemNumber}"
+                    class="w-12 text-center font-mono font-extrabold text-xs sm:text-sm bg-transparent text-slate-900 focus:outline-none" />
+                  <button type="button" onclick="adjustStockInline('${part.id}', 1)" title="Increase stock by 1"
+                    class="w-7 h-7 rounded-lg bg-white hover:bg-emerald-50 hover:text-emerald-600 text-slate-700 font-extrabold text-sm flex items-center justify-center border border-slate-200 transition-colors cursor-pointer">
+                    +
+                  </button>
+                </div>
+              </div>
+            </td>
+
+            <td class="py-3.5 px-4 text-right">
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="openPartEditorModal('${part.id}')" title="Edit Listing"
+                  class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-tactical-blue text-tactical-blue hover:text-white text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  <span class="hidden xl:inline">Edit</span>
+                </button>
+                <button type="button" onclick="duplicateListing('${part.id}')" title="Duplicate SKU"
+                  class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
+                  <i data-lucide="copy-plus" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onclick="deleteListing('${part.id}')" title="Delete Listing"
+                  class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white transition-colors cursor-pointer">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function adjustStockInline(partId, delta) {
+      const part = allParts.find(p => p.id === partId);
+      if (!part) return;
+      const oldStock = Number(part.stock) || 0;
+      const newStock = Math.max(0, oldStock + delta);
+      if (newStock === oldStock) return;
+
+      part.stock = newStock;
+      saveParts();
+      refreshSellerDashboard();
+      recordLedgerEvent(
+        delta > 0 ? 'RESTOCK' : 'ADJUST',
+        part,
+        `${delta > 0 ? '+' : ''}${delta} unit (${newStock} total)`,
+        'Inline stock counter adjustment'
+      );
+      showToast(`Stock updated: ${part.oemNumber} → ${newStock} units`, 'success');
+    }
+
+    function setStockDirect(partId, rawVal) {
+      const part = allParts.find(p => p.id === partId);
+      if (!part) return;
+      const parsed = Math.max(0, parseInt(rawVal, 10) || 0);
+      const diff = parsed - (Number(part.stock) || 0);
+      part.stock = parsed;
+      saveParts();
+      refreshSellerDashboard();
+      if (diff !== 0) {
+        recordLedgerEvent(
+          diff > 0 ? 'RESTOCK' : 'ADJUST',
+          part,
+          `${diff > 0 ? '+' : ''}${diff} units (${parsed} total)`,
+          'Direct numeric stock override'
+        );
+        showToast(`Stock saved: ${part.oemNumber} set to ${parsed} units`, 'success');
+      }
+    }
+
+    function duplicateListing(partId) {
+      const original = allParts.find(p => p.id === partId);
+      if (!original) return;
+
+      const copy = {
+        ...JSON.parse(JSON.stringify(original)),
+        id: "PART-" + Date.now(),
+        title: `${original.title} (Copy)`,
+        oemNumber: `${original.oemNumber}-B`
+      };
+
+      allParts.unshift(copy);
+      saveParts();
+      refreshSellerDashboard();
+      recordLedgerEvent('PUBLISH', copy, `${copy.stock} units`, 'Duplicated from existing SKU');
+      showToast(`Duplicated "${original.oemNumber}"`, 'info');
+    }
+
+    function deleteListing(partId) {
+      const target = allParts.find(p => p.id === partId);
+      if (!target) return;
+
+      allParts = allParts.filter(p => p.id !== partId);
+      saveParts();
+      refreshSellerDashboard();
+      recordLedgerEvent('DELETE', target, '0 units', 'Listing removed from storefront');
+      showToast(`Deleted "${target.oemNumber}" from inventory`, 'info');
+    }
+
+    /**
+     * =========================================================================
+     * 5. PUBLISH NEW / EDIT EXISTING SPARE PART MODAL
+     * =========================================================================
+     */
+    function openPartEditorModal(partId = null) {
+      const modal = document.getElementById('part-editor-modal');
+      const form = document.getElementById('part-editor-form');
+      form.reset();
+
+      if (partId) {
+        const part = allParts.find(p => p.id === partId);
+        if (!part) return;
+        document.getElementById('editor-modal-title').textContent = `Edit Spare Part • ${part.oemNumber}`;
+        document.getElementById('editor-submit-btn-text').textContent = 'Save Part Changes';
+        document.getElementById('edit-part-id').value = part.id;
+        document.getElementById('edit-title').value = part.title;
+        document.getElementById('edit-oem').value = part.oemNumber;
+        document.getElementById('edit-category').value = part.category;
+        document.getElementById('edit-condition').value = part.condition;
+        document.getElementById('edit-format').value = part.format;
+        document.getElementById('edit-price').value = part.format === 'Auction' ? (part.currentBid || part.price) : part.price;
+        document.getElementById('edit-stock').value = part.stock;
+        document.getElementById('edit-shipping').value = part.shipping || 0;
+        document.getElementById('edit-image').value = part.image || '';
+        document.getElementById('edit-specs').value = part.specs || '';
+        document.getElementById('edit-pickup-address').value = part.pickupAddress || currentSeller?.pickupAddress || '';
+        setAuctionDurationInputs(part.timeLeft || '23h 59m');
+        activeEditorFitments = [...(part.fitments || [])];
+      } else {
+        document.getElementById('editor-modal-title').textContent = 'Publish New Spare Part';
+        document.getElementById('editor-submit-btn-text').textContent = 'Publish Listing';
+        document.getElementById('edit-part-id').value = '';
+        document.getElementById('edit-stock').value = 10;
+        document.getElementById('edit-shipping').value = 0;
+        document.getElementById('edit-pickup-address').value = currentSeller?.pickupAddress || '';
+        setAuctionDurationInputs('23h 59m');
+        activeEditorFitments = ["2020 Honda Civic", "2021 Toyota Camry"];
+      }
+
+      toggleAuctionFields();
+      renderFitmentTagPills();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closePartEditorModal() {
+      const modal = document.getElementById('part-editor-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleAuctionFields() {
+      const format = document.getElementById('edit-format').value;
+      const label = document.getElementById('edit-price-label');
+      const durationRow = document.getElementById('auction-duration-row');
+      const isAuction = format === 'Auction';
+      label.textContent = isAuction ? 'Starting / Current Bid ($) *' : 'Buy It Now Price ($) *';
+      if (durationRow) {
+        durationRow.classList.toggle('hidden', !isAuction);
+      }
+    }
+
+    function handleAuctionDurationPresetChange(val) {
+      const customWrap = document.getElementById('custom-auction-duration-wrap');
+      const customInput = document.getElementById('edit-auction-custom-duration');
+      if (!customWrap) return;
+      if (val === 'custom') {
+        customWrap.classList.remove('hidden');
+        customInput?.focus();
+      } else {
+        customWrap.classList.add('hidden');
+      }
+    }
+
+    function setAuctionDurationInputs(timeStr) {
+      const select = document.getElementById('edit-auction-duration');
+      const customWrap = document.getElementById('custom-auction-duration-wrap');
+      const customInput = document.getElementById('edit-auction-custom-duration');
+      if (!select) return;
+      const normalized = (timeStr || '23h 59m').trim();
+      const hasOption = Array.from(select.options).some(opt => opt.value === normalized && opt.value !== 'custom');
+      if (hasOption) {
+        select.value = normalized;
+        customWrap?.classList.add('hidden');
+        if (customInput) customInput.value = '';
+      } else {
+        select.value = 'custom';
+        customWrap?.classList.remove('hidden');
+        if (customInput) customInput.value = normalized;
+      }
+    }
+
+    function getSelectedAuctionDuration() {
+      const select = document.getElementById('edit-auction-duration');
+      const customInput = document.getElementById('edit-auction-custom-duration');
+      if (!select) return '23h 59m';
+      if (select.value === 'custom') {
+        return (customInput?.value || '').trim() || '23h 59m';
+      }
+      return select.value || '23h 59m';
+    }
+
+    function renderFitmentTagPills() {
+      const container = document.getElementById('fitment-tags-container');
+      const combinedPool = Array.from(new Set([...PRESET_FITMENTS, ...activeEditorFitments]));
+
+      container.innerHTML = combinedPool.map(vehicle => {
+        const isSelected = activeEditorFitments.includes(vehicle);
+        return `
+          <button type="button" onclick="toggleFitmentTag('${vehicle.replace(/'/g, "\\'")}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer ${
+              isSelected
+                ? 'bg-tactical-blue text-white border-tactical-blue shadow-2xs'
+                : 'bg-white text-slate-600 border-slate-300 hover:border-slate-400'
+            }">
+            <i data-lucide="${isSelected ? 'check-circle-2' : 'plus'}" class="w-3.5 h-3.5"></i>
+            <span>${vehicle}</span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleFitmentTag(vehicle) {
+      if (activeEditorFitments.includes(vehicle)) {
+        activeEditorFitments = activeEditorFitments.filter(v => v !== vehicle);
+      } else {
+        activeEditorFitments.push(vehicle);
+      }
+      renderFitmentTagPills();
+    }
+
+    function addCustomFitmentTag() {
+      const input = document.getElementById('custom-fitment-input');
+      const val = input.value.trim();
+      if (!val) return;
+      if (!activeEditorFitments.includes(val)) {
+        activeEditorFitments.push(val);
+      }
+      input.value = '';
+      renderFitmentTagPills();
+    }
+
+    function handleSavePart(event) {
+      event.preventDefault();
+      if (!currentSeller) return;
+
+      const existingId = document.getElementById('edit-part-id').value;
+      const title = document.getElementById('edit-title').value.trim();
+      const oemNumber = document.getElementById('edit-oem').value.trim().toUpperCase();
+      const category = document.getElementById('edit-category').value;
+      const condition = document.getElementById('edit-condition').value;
+      const format = document.getElementById('edit-format').value;
+      const priceVal = parseFloat(document.getElementById('edit-price').value);
+      const stockVal = parseInt(document.getElementById('edit-stock').value, 10) || 0;
+      const shippingVal = parseFloat(document.getElementById('edit-shipping').value) || 0;
+      const auctionDurationVal = format === 'Auction' ? getSelectedAuctionDuration() : undefined;
+      const imageVal = document.getElementById('edit-image').value.trim() ||
+        `https://placehold.co/400x300/0F172A/38BDF8?text=${encodeURIComponent(oemNumber)}`;
+      const specsVal = document.getElementById('edit-specs').value.trim() || 'OEM Direct Fit Replacement';
+      const pickupAddressVal = document.getElementById('edit-pickup-address').value.trim();
+
+      if (pickupAddressVal) {
+        currentSeller.pickupAddress = pickupAddressVal;
+        localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentSeller));
+        const userIdx = users.findIndex(u => u.username === currentSeller.username);
+        if (userIdx !== -1) {
+          users[userIdx].pickupAddress = pickupAddressVal;
+          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+        }
+      }
+
+      if (existingId) {
+        const idx = allParts.findIndex(p => p.id === existingId);
+        if (idx !== -1) {
+          const prev = allParts[idx];
+          allParts[idx] = {
+            ...prev,
+            title,
+            oemNumber,
+            category,
+            condition,
+            format,
+            price: priceVal,
+            currentBid: format === 'Auction' ? priceVal : prev.currentBid,
+            timeLeft: format === 'Auction' ? auctionDurationVal : undefined,
+            stock: stockVal,
+            shipping: shippingVal,
+            image: imageVal,
+            specs: specsVal,
+            pickupAddress: pickupAddressVal,
+            fitments: [...activeEditorFitments]
+          };
+          saveParts();
+          refreshSellerDashboard();
+          recordLedgerEvent(
+            'EDIT',
+            allParts[idx],
+            `${stockVal} units @ $${priceVal.toFixed(2)}`,
+            pickupAddressVal ? `Updated SKU & pickup address (${pickupAddressVal})` : 'Updated SKU details & specs'
+          );
+          showToast(`Saved changes to ${oemNumber}`, 'success');
+        }
+      } else {
+        const newPart = {
+          id: "PART-" + Date.now(),
+          title,
+          oemNumber,
+          brand: currentSeller.storeName,
+          category,
+          condition,
+          format,
+          price: priceVal,
+          currentBid: format === 'Auction' ? priceVal : undefined,
+          bidCount: format === 'Auction' ? 0 : undefined,
+          timeLeft: format === 'Auction' ? auctionDurationVal : undefined,
+          stock: stockVal,
+          shipping: shippingVal,
+          seller: currentSeller.storeName,
+          sellerRating: 99.8,
+          sellerReviews: 450,
+          image: imageVal,
+          specs: specsVal,
+          pickupAddress: pickupAddressVal,
+          fitments: [...activeEditorFitments]
+        };
+        allParts.unshift(newPart);
+        saveParts();
+        refreshSellerDashboard();
+        recordLedgerEvent(
+          'PUBLISH',
+          newPart,
+          `+${stockVal} units`,
+          format === 'Auction'
+            ? `Published Auction (${auctionDurationVal}) • Pickup: ${pickupAddressVal || 'Standard'}`
+            : (pickupAddressVal ? `Published SKU • Pickup: ${pickupAddressVal}` : 'Published new SKU to marketplace')
+        );
+        showToast(`Published "${title}" (${oemNumber})`, 'success');
+      }
+
+      closePartEditorModal();
+    }
+
+    /**
+     * =========================================================================
+     * 6. STOCK & SALES LEDGER TAB + WAREHOUSE RESTOCK / ORDER SIMULATORS
+     * =========================================================================
+     */
+    function switchWorkspaceTab(tabName) {
+      const invPanel = document.getElementById('panel-inventory');
+      const ledPanel = document.getElementById('panel-ledger');
+      const ordPanel = document.getElementById('panel-orders');
+      const revPanel = document.getElementById('panel-reviews');
+      const invTab = document.getElementById('view-tab-inventory');
+      const ledTab = document.getElementById('view-tab-ledger');
+      const ordTab = document.getElementById('view-tab-orders');
+      const revTab = document.getElementById('view-tab-reviews');
+
+      const inactiveTabClass = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center gap-2 transition-all cursor-pointer";
+      const activeTabClass = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-xs flex items-center gap-2 transition-all cursor-pointer";
+
+      invPanel.classList.add('hidden');
+      ledPanel.classList.add('hidden');
+      ordPanel.classList.add('hidden');
+      revPanel?.classList.add('hidden');
+      invTab.className = inactiveTabClass;
+      ledTab.className = inactiveTabClass;
+      ordTab.className = inactiveTabClass;
+      if (revTab) revTab.className = inactiveTabClass;
+
+      if (tabName === 'inventory') {
+        invPanel.classList.remove('hidden');
+        invTab.className = activeTabClass;
+      } else if (tabName === 'ledger') {
+        ledPanel.classList.remove('hidden');
+        ledTab.className = activeTabClass;
+        renderLedgerFeed();
+      } else if (tabName === 'orders') {
+        ordPanel.classList.remove('hidden');
+        ordTab.className = activeTabClass;
+        renderBuyerOrdersForSeller();
+      } else if (tabName === 'reviews') {
+        revPanel?.classList.remove('hidden');
+        if (revTab) revTab.className = activeTabClass;
+        renderSellerCustomerReviews();
+      }
+    }
+
+    function renderBuyerOrdersForSeller() {
+      const container = document.getElementById('seller-orders-container');
+      const badge = document.getElementById('orders-count-badge');
+      if (!container || !badge) return;
+
+      try {
+        const latestActivity = localStorage.getItem(STORAGE_KEYS.BUYER_ACTIVITY);
+        const raw = latestActivity ? JSON.parse(latestActivity) : buyerActivity;
+        const seen = new Set();
+        buyerActivity = raw.filter(item => {
+          const key = item.orderNumber || `${item.type}|${item.summary}|${item.timestamp}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+      } catch (e) {}
+
+      const orders = buyerActivity.filter(item => item.type === 'ORDER');
+      badge.textContent = orders.length;
+
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">
+            No buyer orders placed yet. Orders checked out in the buyer store will appear here so you can update their fulfillment stage.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = orders.map(order => {
+        const isCancelled = order.status === CANCELLED_STATUS;
+        const currentStage = ORDER_STAGES.includes(order.status) ? order.status : "Order Placed";
+        const stageIdx = ORDER_STAGES.indexOf(currentStage);
+        const nextStage = !isCancelled && stageIdx < ORDER_STAGES.length - 1 ? ORDER_STAGES[stageIdx + 1] : null;
+        const purchasedItems = Array.isArray(order.items) ? order.items : [];
+
+        return `
+          <div class="p-4 rounded-2xl border ${isCancelled ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50/60'} flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5 text-xs flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-slate-900 text-sm">${order.summary}</span>
+                <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md ${
+                  isCancelled ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-tactical-blue'
+                }">${isCancelled ? CANCELLED_STATUS : currentStage}</span>
+                <span class="font-mono font-extrabold ${isCancelled ? 'line-through text-slate-400' : 'text-emerald-700'}">${order.amountStr || ''}</span>
+              </div>
+              ${isCancelled && order.cancelReason ? `
+                <div class="text-rose-700 font-semibold">Reason: ${order.cancelReason}</div>
+              ` : ''}
+              ${purchasedItems.length > 0 ? `
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  ${purchasedItems.map(p => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-800 font-semibold">
+                      <span class="font-mono text-[10px] font-bold text-tactical-blue">${p.oemNumber}</span>
+                      <span>${p.qty}x ${p.title}</span>
+                    </span>
+                  `).join('')}
+                </div>
+              ` : ''}
+              <div class="text-slate-500">${order.meta || ''} • <span>${order.timestamp || ''}</span></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              ${!isCancelled ? `
+                <select aria-label="Order stage for ${order.id}" onchange="updateBuyerOrderStatus('${order.id}', this.value)"
+                  class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-tactical-blue cursor-pointer">
+                  ${ORDER_STAGES.map(st => `<option value="${st}" ${st === currentStage ? 'selected' : ''}>${st}</option>`).join('')}
+                </select>
+
+                ${nextStage ? `
+                  <button type="button" onclick="updateBuyerOrderStatus('${order.id}', '${nextStage}')"
+                    class="px-3.5 py-2 rounded-xl bg-tactical-orange hover:bg-tactical-orangeDark text-white text-xs font-bold transition-colors cursor-pointer">
+                    Mark as "${nextStage}"
+                  </button>
+                ` : `
+                  <span class="px-3 py-2 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold">Completed</span>
+                `}
+
+                <button type="button" onclick="cancelBuyerOrder('${order.id}')"
+                  class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 border border-rose-200 text-rose-700 hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                  Cancel Order
+                </button>
+              ` : `
+                <span class="px-3 py-2 rounded-xl bg-rose-100 text-rose-800 text-xs font-extrabold">Order Cancelled</span>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function cancelBuyerOrder(orderId) {
+      const targetOrder = buyerActivity.find(item => item.id === orderId && item.type === 'ORDER');
+      if (!targetOrder || targetOrder.status === CANCELLED_STATUS) return;
+
+      const reason = "Item not in stock";
+      targetOrder.status = CANCELLED_STATUS;
+      targetOrder.cancelReason = reason;
+
+      if (Array.isArray(targetOrder.items)) {
+        targetOrder.items.forEach(soldItem => {
+          const part = allParts.find(p => p.id === soldItem.id);
+          if (part) {
+            part.stock = (Number(part.stock) || 0) + (Number(soldItem.qty) || 0);
+          }
+        });
+        saveParts();
+        updateKpiStrip();
+        renderInventoryTable();
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.BUYER_ACTIVITY, JSON.stringify(buyerActivity));
+      } catch (e) {}
+
+      renderBuyerOrdersForSeller();
+      if (currentSeller) {
+        ledgerEntries.unshift({
+          id: "LOG-" + Date.now(),
+          type: 'ORDER',
+          seller: currentSeller.storeName,
+          partTitle: targetOrder.summary,
+          oemNumber: orderId,
+          delta: CANCELLED_STATUS,
+          note: `Order cancelled (${reason})`,
+          timestamp: new Date().toLocaleString()
+        });
+        saveLedger();
+        renderLedgerFeed();
+      }
+      showToast(`Cancelled ${targetOrder.summary} (${reason})`, 'info');
+    }
+
+    function updateBuyerOrderStatus(orderId, newStatus) {
+      if (!ORDER_STAGES.includes(newStatus)) return;
+      const targetOrder = buyerActivity.find(item => item.id === orderId && item.type === 'ORDER');
+      if (!targetOrder) return;
+
+      targetOrder.status = newStatus;
+      try {
+        localStorage.setItem(STORAGE_KEYS.BUYER_ACTIVITY, JSON.stringify(buyerActivity));
+      } catch (e) {}
+
+      updateKpiStrip();
+      renderBuyerOrdersForSeller();
+      if (currentSeller) {
+        ledgerEntries.unshift({
+          id: "LOG-" + Date.now(),
+          type: 'ORDER',
+          seller: currentSeller.storeName,
+          partTitle: targetOrder.summary,
+          oemNumber: orderId,
+          delta: newStatus,
+          note: `Fulfillment status updated to "${newStatus}"`,
+          timestamp: new Date().toLocaleString()
+        });
+        saveLedger();
+        renderLedgerFeed();
+      }
+      showToast(`Updated ${targetOrder.summary} → ${newStatus}`, 'success');
+    }
+
+    function renderLedgerFeed() {
+      const container = document.getElementById('ledger-feed-container');
+      const badge = document.getElementById('ledger-count-badge');
+      if (!currentSeller) return;
+
+      const myLogs = ledgerEntries.filter(l => l.seller === currentSeller.storeName);
+      badge.textContent = myLogs.length;
+
+      if (myLogs.length === 0) {
+        container.innerHTML = `<div class="py-10 text-center text-xs text-slate-500">No stock movements or order events logged yet.</div>`;
+        return;
+      }
+
+      const typeBadgeMap = {
+        RESTOCK: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        ORDER: 'bg-blue-100 text-blue-800 border-blue-200',
+        BID: 'bg-rose-100 text-rose-800 border-rose-200',
+        PUBLISH: 'bg-orange-100 text-orange-800 border-orange-200',
+        EDIT: 'bg-slate-100 text-slate-800 border-slate-200',
+        ADJUST: 'bg-amber-100 text-amber-800 border-amber-200',
+        DELETE: 'bg-rose-50 text-rose-700 border-rose-200'
+      };
+
+      container.innerHTML = myLogs.map(log => `
+        <div class="py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg font-mono font-extrabold text-[10px] border ${typeBadgeMap[log.type] || typeBadgeMap.EDIT}">
+              ${log.type}
+            </span>
+            <div class="min-w-0">
+              <div class="font-bold text-slate-900 truncate">
+                ${log.partTitle} <span class="font-mono text-slate-500">(${log.oemNumber})</span>
+              </div>
+              <div class="text-slate-500 mt-0.5">${log.note} • <span>${log.timestamp}</span></div>
+            </div>
+          </div>
+          <div class="font-mono font-extrabold text-sm text-slate-900">
+            ${log.delta}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openRestockModal() {
+      const myParts = getSellerParts();
+      if (myParts.length === 0) {
+        showToast("Publish a part first before logging a restock.", "info");
+        return;
+      }
+      const select = document.getElementById('restock-part-select');
+      select.innerHTML = myParts.map(p =>
+        `<option value="${p.id}">[${p.oemNumber}] ${p.title} (Current: ${p.stock})</option>`
+      ).join('');
+
+      const modal = document.getElementById('restock-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeRestockModal() {
+      const modal = document.getElementById('restock-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleWarehouseRestock(event) {
+      event.preventDefault();
+      const partId = document.getElementById('restock-part-select').value;
+      const addQty = parseInt(document.getElementById('restock-qty-input').value, 10) || 0;
+      const note = document.getElementById('restock-note-input').value.trim() || 'Warehouse restock shipment received';
+
+      const part = allParts.find(p => p.id === partId);
+      if (!part || addQty <= 0) return;
+
+      part.stock = (Number(part.stock) || 0) + addQty;
+      saveParts();
+      refreshSellerDashboard();
+      recordLedgerEvent('RESTOCK', part, `+${addQty} units (${part.stock} total)`, note);
+      closeRestockModal();
+      showToast(`Restocked +${addQty} units for ${part.oemNumber}`, 'success');
+    }
+
+    function clearLedgerHistory() {
+      if (!currentSeller) return;
+      ledgerEntries = ledgerEntries.filter(l => l.seller !== currentSeller.storeName);
+      saveLedger();
+      renderLedgerFeed();
+      showToast("Cleared ledger entries for this storefront", "info");
+    }
+
+    /**
+     * =========================================================================
+     * 7. NON-BLOCKING TOAST NOTIFICATIONS & BOOTSTRAP
+     * =========================================================================
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const borderMap = {
+        success: 'border-emerald-500',
+        error: 'border-rose-500',
+        info: 'border-tactical-orange'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 bg-tactical-slate text-white px-4 py-3 rounded-xl border-l-4 ${borderMap[type] || borderMap.info} shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300`;
+      toast.innerHTML = `
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-tactical-orange shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 280);
+      }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initStorage();
+      renderAuthState();
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePartEditorModal();
+          closeRestockModal();
+          closeSellerProfileDrawer();
+          closeSupportDrawer();
+          document.getElementById('account-dropdown')?.classList.add('hidden');
+        }
+      });
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
